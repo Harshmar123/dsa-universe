@@ -1,11 +1,12 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, BookOpenCheck, CircleHelp, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpenCheck, CircleHelp, Code2, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
 import { LessonCompleteButton } from '@/components/lesson/lesson-complete-button'
 import { TopicVisualLab } from '@/components/visualization/topic-visual-lab'
+import { getCppExample } from '@/lib/cpp-examples'
 import type { TopicGuide } from '@/lib/topic-guides'
 import { topicSlug } from '@/lib/curriculum'
 
@@ -18,6 +19,7 @@ export function TopicLesson({ guide }: { guide: TopicGuide }) {
   const previousHref = guide.previous ? topicHref(guide.previous.title, guide.previous.href) : null
   const nextHref = guide.next ? topicHref(guide.next.title, guide.next.href) : null
   const title = guide.topic.title
+  const cppExample = getCppExample(guide.topicId)
 
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
@@ -51,6 +53,50 @@ export function TopicLesson({ guide }: { guide: TopicGuide }) {
         </header>
 
         <TopicVisualLab title={title} steps={guide.steps} />
+
+        {cppExample && (
+          <section
+            aria-labelledby="cpp-example-title"
+            className="overflow-hidden rounded-2xl border border-primary/25 bg-surface/80"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line p-5 sm:p-6">
+              <div>
+                <h2 id="cpp-example-title" className="flex items-center gap-2.5 text-[15px] font-semibold text-foreground">
+                  <Code2 className="size-4 text-signal" />
+                  C++17 implementation
+                </h2>
+                <p className="mt-1 text-[12px] text-muted-foreground">{cppExample.title}</p>
+              </div>
+              <span className="rounded-full border border-signal/30 bg-signal/10 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-signal uppercase">
+                Algorithm code
+              </span>
+            </div>
+            <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)]">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] tracking-[0.12em] text-faint uppercase">
+                  Required headers
+                </p>
+                <pre className="mt-2 overflow-x-auto rounded-xl border border-line bg-[#050914] p-3 text-[11px] leading-relaxed text-blue-200">
+                  <code>{cppExample.headers}</code>
+                </pre>
+                <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
+                  {cppExample.note}
+                </p>
+                <p className="mt-3 rounded-lg border border-signal/20 bg-signal/5 px-3 py-2 font-mono text-[10px] leading-relaxed text-signal">
+                  {cppExample.complexity}
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] tracking-[0.12em] text-faint uppercase">
+                  Implementation
+                </p>
+                <pre className="mt-2 max-h-[560px] overflow-auto rounded-xl border border-line bg-[#050914] p-4 text-[11px] leading-relaxed text-slate-100 sm:text-[12px]">
+                  <code>{cppExample.code}</code>
+                </pre>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section
           aria-labelledby="walkthrough-title"

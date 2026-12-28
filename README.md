@@ -32,6 +32,8 @@ pnpm start
 - **AI:** 62 lessons across eight modules, from AI foundations to statistical learning and
   probabilistic models.
 - **Coding notes:** C++ examples for core algorithms and pseudocode for machine-learning workflows.
+- **C++17 implementations:** Sorting and search algorithms, linked structures, stacks, queues,
+  trees, heaps, graph traversal and hashing examples appear alongside relevant DSA lessons.
 - **Progress:** Lesson completion is saved locally in the browser.
 
 ## Branding

@@ -76,6 +76,9 @@ Previously checked the original labs and lesson in a real browser session:
 - The AI overview includes C++ binary-search and BFS examples plus an ML training-step pseudocode
   note. The shared footer displays the supplied Soumee Maity logo and developer credit.
 - Together with 57 DSA lessons, the platform has 119 topics.
+- Core DSA lessons include C++17 implementation snippets for arrays, linked structures, stacks,
+  queues, tree/heap operations, graph traversal, sorting, searching and hashing. The web application
+  itself remains Next.js/TypeScript; C++ is used for the algorithm lesson code.
 - DSA lessons include a proof checklist: precondition, loop/structure invariant, termination
   variant and postcondition. This adapts the reasoning approach in the supplied correctness notes.
 - The DSA visualizer generates operation traces for sorting, searching, stacks, queues, trees,
