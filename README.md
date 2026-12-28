@@ -1,5 +1,11 @@
 # DSA UNIVERSE
 
+<p align="center">
+  <img src="public/soumee-maity-logo.png" alt="Soumee Maity — Dream, Code, Innovate" width="720">
+</p>
+
+<p align="center"><strong>DEV BY SOUMEE MAITY</strong></p>
+
 An interactive learning platform for Data Structures, Algorithms and Artificial Intelligence.
 Explore guided lessons, step-by-step visualizations, worked examples, complexity notes and
 practice challenges.
@@ -30,7 +36,4 @@ pnpm start
 
 ## Branding
 
-The supplied Soumee Maity logo is available at `public/soumee-maity-logo.png` and displayed in the
-site footer.
-
-**DEV BY SOUMEE MAITY**
+The Soumee Maity logo appears above and in the website footer.
