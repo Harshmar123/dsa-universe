@@ -26,7 +26,7 @@ export function SceneText({
   position,
   children,
   size = 0.3,
-  color = '#e9f2ff',
+  color = '#f8fafc',
   anchorX = 'center',
   letterSpacing = 0.02,
   outline = true,
@@ -69,7 +69,7 @@ export function SceneText({
 export function SceneChip({
   position,
   children,
-  color = '#29e2ff',
+  color = '#60a5fa',
   size = 0.17,
   letterSpacing = 0.05,
 }: {

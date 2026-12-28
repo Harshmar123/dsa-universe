@@ -1,9 +1,12 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import Image from 'next/image'
 import {
   BookOpen,
+  Brain,
   Boxes,
+  Check,
   ChevronRight,
   GitBranch,
   GraduationCap,
@@ -20,7 +23,8 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 
 import { ProgressProvider, useProgress } from '@/components/progress/progress-provider'
-import { TOTAL_TOPICS } from '@/lib/curriculum'
+import { AI_MODULES, TOTAL_COURSE_TOPICS } from '@/lib/ai-curriculum'
+import { MODULES, TOTAL_TOPICS, topicIdFromHref, topicSlug } from '@/lib/curriculum'
 import { cn } from '@/lib/utils'
 
 type NavItem = {
@@ -59,6 +63,10 @@ const NAV_GROUPS: NavGroup[] = [
       },
     ],
   },
+  {
+    label: 'AI',
+    items: [{ href: '/ai', label: 'AI Foundations', icon: Brain }],
+  },
 ]
 
 const ROUTE_META: Record<string, { section: string; title: string }> = {
@@ -66,9 +74,8 @@ const ROUTE_META: Record<string, { section: string; title: string }> = {
   '/labs/array': { section: '3D Labs', title: 'Array 3D' },
   '/labs/linked-list': { section: '3D Labs', title: 'Singly Linked List 3D' },
   '/learn/data-and-information': { section: 'Lessons', title: 'Data and Information' },
+  '/ai': { section: 'Artificial Intelligence', title: 'AI Foundations' },
 }
-
-const ROADMAP = ['Stack & Queue 3D labs', 'Tree, BST & AVL 3D labs', 'Sorting & hashing labs']
 
 const SIDEBAR_KEY = 'dsa-universe.ui.sidebar'
 
@@ -127,6 +134,7 @@ function NavLinks({
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
+  const { completed, hydrated } = useProgress()
 
   return (
     <nav aria-label="Main navigation" className="flex flex-col gap-6">
@@ -192,6 +200,111 @@ function NavLinks({
           </ul>
         </div>
       ))}
+      {!collapsed && (
+        <div className="flex flex-col gap-1.5">
+          <p className="px-2.5 pb-1 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
+            DSA · {TOTAL_TOPICS} topics
+          </p>
+          {MODULES.map((module) => {
+            const active = module.topics.some((topic) => isActive(pathname, {
+              href: topic.href ?? '',
+              label: topic.title,
+              icon: BookOpen,
+            }))
+            return (
+              <details key={module.id} open={active} className="group/course">
+                <summary className="flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-[12px] font-medium text-muted-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/60">
+                  <span className="min-w-0 truncate">
+                    <span className="mr-2 font-mono text-[10px] text-primary">{module.code}</span>
+                    {module.title}
+                  </span>
+                  <span className="ml-2 shrink-0 font-mono text-[9px] text-faint">
+                    {module.topics.length}
+                  </span>
+                </summary>
+                <ul className="ml-2 flex flex-col gap-0.5 border-l border-line pl-2">
+                  {module.topics.map((topic, index) => {
+                    const href = topic.href ?? '#'
+                    const topicId = topicIdFromHref(href)
+                    const selected = isActive(pathname, {
+                      href,
+                      label: topic.title,
+                      icon: BookOpen,
+                    })
+                    return (
+                      <li key={topic.title}>
+                        <Link
+                          href={href}
+                          onClick={onNavigate}
+                          aria-current={selected ? 'page' : undefined}
+                          className={cn(
+                            'flex items-start gap-2 rounded-md px-2 py-1.5 text-[11.5px] leading-snug transition-colors outline-none hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/60',
+                            selected ? 'bg-primary/10 text-primary' : 'text-muted-foreground',
+                          )}
+                        >
+                          <span className="mt-px w-5 shrink-0 font-mono text-[9px] text-faint">
+                            {hydrated && topicId && completed.includes(topicId) ? (
+                              <Check className="size-3 text-primary" aria-label="Completed" />
+                            ) : (
+                              String(index + 1).padStart(2, '0')
+                            )}
+                          </span>
+                          <span className="min-w-0">{topic.title}</span>
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </details>
+            )
+          })}
+          <div className="mt-5 flex flex-col gap-1.5">
+            <p className="px-2.5 pb-1 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
+              AI · {AI_MODULES.reduce((sum, module) => sum + module.topics.length, 0)} topics
+            </p>
+            {AI_MODULES.map((module) => {
+              const active = module.topics.some((topic) => topic.href === pathname)
+              return (
+                <details key={module.id} open={active} className="group/course">
+                  <summary className="flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-[12px] font-medium text-muted-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/60">
+                    <span className="min-w-0 truncate">
+                      <span className="mr-2 font-mono text-[10px] text-violet">{module.code}</span>
+                      {module.title}
+                    </span>
+                    <span className="ml-2 shrink-0 font-mono text-[9px] text-faint">{module.topics.length}</span>
+                  </summary>
+                  <ul className="ml-2 flex flex-col gap-0.5 border-l border-line pl-2">
+                    {module.topics.map((topic, index) => {
+                      const selected = topic.href === pathname
+                      const topicId = `ai-${topicSlug(topic.title)}`
+                      return (
+                        <li key={topic.title}>
+                          <Link
+                            href={topic.href}
+                            onClick={onNavigate}
+                            aria-current={selected ? 'page' : undefined}
+                            className={cn(
+                              'flex items-start gap-2 rounded-md px-2 py-1.5 text-[11.5px] leading-snug transition-colors outline-none hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/60',
+                              selected ? 'bg-primary/10 text-primary' : 'text-muted-foreground',
+                            )}
+                          >
+                            <span className="mt-px w-5 shrink-0 font-mono text-[9px] text-faint">
+                              {hydrated && completed.includes(topicId) ? (
+                                <Check className="size-3 text-primary" aria-label="Completed" />
+                              ) : String(index + 1).padStart(2, '0')}
+                            </span>
+                            <span className="min-w-0">{topic.title}</span>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </details>
+              )
+            })}
+          </div>
+        </div>
+      )}
     </nav>
   )
 }
@@ -199,7 +312,7 @@ function NavLinks({
 function SidebarProgress() {
   const { completed, hydrated, resetProgress } = useProgress()
   const done = hydrated ? completed.length : 0
-  const percent = Math.round((done / TOTAL_TOPICS) * 100)
+  const percent = Math.round((done / TOTAL_COURSE_TOPICS) * 100)
 
   return (
     <div className="rounded-xl border border-line bg-surface/70 p-3.5">
@@ -208,7 +321,7 @@ function SidebarProgress() {
           Your progress
         </span>
         <span className="font-mono text-[11px] text-primary">
-          {done}/{TOTAL_TOPICS}
+          {done}/{TOTAL_COURSE_TOPICS}
         </span>
       </div>
       <div
@@ -216,7 +329,7 @@ function SidebarProgress() {
         role="progressbar"
         aria-label="Topics completed"
         aria-valuemin={0}
-        aria-valuemax={TOTAL_TOPICS}
+        aria-valuemax={TOTAL_COURSE_TOPICS}
         aria-valuenow={done}
       >
         <div
@@ -226,8 +339,8 @@ function SidebarProgress() {
       </div>
       <p className="mt-2.5 text-[12px] leading-relaxed text-muted-foreground">
         {done > 0
-          ? 'Shabaash! Lesson 01 complete hai — aise hi aage badho.'
-          : 'Lesson padho, complete mark karo — progress yahin dikhega.'}
+          ? `Shabaash! ${done} ${done === 1 ? 'topic' : 'topics'} complete hain — aise hi aage badho.`
+          : 'Koi topic complete mark karo — progress yahin dikhega.'}
       </p>
       {done > 0 && (
         <button
@@ -261,24 +374,6 @@ function SidebarBody({
       )}
       <div className={cn('flex-1 overflow-y-auto px-3 py-2', collapsed && 'px-2')}>
         <NavLinks collapsed={collapsed} onNavigate={onNavigate} />
-        {!collapsed && (
-          <div className="mt-7 rounded-xl border border-dashed border-line-strong/70 p-3.5">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
-              Phase 2 roadmap
-            </p>
-            <ul className="mt-2.5 flex flex-col gap-2">
-              {ROADMAP.map((entry) => (
-                <li
-                  key={entry}
-                  className="flex items-center gap-2 text-[12px] leading-snug text-muted-foreground"
-                >
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-violet/70" />
-                  {entry}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
       {!collapsed && (
         <div className="px-3 pb-4">
@@ -291,10 +386,26 @@ function SidebarBody({
 
 function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const pathname = usePathname()
-  const meta = ROUTE_META[pathname] ?? { section: 'DSA UNIVERSE', title: 'Workspace' }
+  const isCoursePage = pathname.startsWith('/learn/') || pathname.startsWith('/ai')
+  const courseEntry = MODULES.flatMap((module) =>
+    module.topics.map((topic) => ({ module, topic })),
+  ).find(({ topic }) => topic.href === pathname)
+  const aiEntry = AI_MODULES.flatMap((module) =>
+    module.topics.map((topic) => ({ module, topic })),
+  ).find(({ topic }) => topic.href === pathname)
+  const meta = ROUTE_META[pathname] ?? (courseEntry
+    ? { section: courseEntry.module.title, title: courseEntry.topic.title }
+    : aiEntry
+      ? { section: aiEntry.module.title, title: aiEntry.topic.title }
+      : { section: 'DSA UNIVERSE', title: 'Workspace' })
 
   return (
-    <header className="sticky top-0 z-30 flex h-[60px] items-center gap-3 border-b border-line bg-background/85 px-4 backdrop-blur-md sm:px-6">
+    <header
+      className={cn(
+        'sticky top-0 z-30 flex h-[60px] items-center gap-3 border-b border-line bg-background/85 px-4 backdrop-blur-md sm:px-6',
+        isCoursePage && 'course-topbar',
+      )}
+    >
       <button
         type="button"
         onClick={onOpenMenu}
@@ -325,11 +436,11 @@ function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
       <div className="flex shrink-0 items-center gap-2">
         <span className="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase md:inline-flex">
           <GraduationCap className="size-3.5 text-primary" />
-          MAKAUT R25 · CSE
+          CS · THEORY + PRACTICE
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] tracking-wider text-primary uppercase">
-          <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-primary" />
-          Phase 1
+        <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-primary" />
+        {TOTAL_COURSE_TOPICS} topics
         </span>
       </div>
     </header>
@@ -458,14 +569,26 @@ function ShellInner({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenMenu={() => setMobileOpen(true)} />
-        <main id="main" className="flex-1">
+        <main id="main" className={cn('flex-1', (pathname.startsWith('/learn/') || pathname.startsWith('/ai')) && 'course-main')}>
           {children}
         </main>
         <footer className="border-t border-line px-4 py-5 sm:px-6 lg:px-10">
-          <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-1.5 text-[12px] text-faint sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              DSA UNIVERSE · Phase 1 demo · MAKAUT R25 B.Tech CSE syllabus ke liye banaya gaya
-            </p>
+          <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-4 text-[12px] text-faint sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/soumee-maity-logo.png"
+                alt="Soumee Maity — Dream, Code, Innovate"
+                width={288}
+                height={192}
+                className="h-16 w-24 rounded-lg border border-line bg-black object-contain"
+              />
+              <div>
+                <p>DSA UNIVERSE · DSA + AI · Hinglish lessons and interactive labs</p>
+                <p className="mt-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-foreground uppercase">
+                  DEV BY SOUMEE MAITY
+                </p>
+              </div>
+            </div>
             <p className="font-mono text-[10px] tracking-[0.14em] uppercase">
               Understand · Visualize · Code · Master
             </p>

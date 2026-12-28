@@ -26,7 +26,7 @@ function pickTopics(module: CourseModule): { shown: Topic[]; more: number } {
 
 const STATUS_STYLES: Record<CourseModule['status'], string> = {
   lesson: 'border-primary/35 bg-primary/10 text-primary',
-  labs: 'border-primary/35 bg-primary/10 text-primary',
+  labs: 'border-signal/35 bg-signal/10 text-signal',
   upcoming: 'border-line bg-background/60 text-faint',
 }
 
@@ -37,9 +37,9 @@ export function ModuleGrid() {
     <section aria-labelledby="syllabus-title" className="flex flex-col gap-7">
       <SectionHead
         id="syllabus-title"
-        eyebrow="Syllabus · MAKAUT R25 B.Tech CSE"
+        eyebrow="Data Structures & Algorithms · Core to Advanced"
         title="Paanch modules. Ek hi jagah, zero se."
-        aside={`${TOTAL_TOPICS} topics · ${TOTAL_LECTURES} lecture hours. Har card me live content aur progress dikhega — Phase 2 ke modules abhi roadmap par hain.`}
+        aside={`${TOTAL_TOPICS} topics · ${TOTAL_LECTURES} lecture hours. Syllabus ke har topic ka lesson route, exam focus aur progress yahin se khol sakte ho.`}
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -147,7 +147,7 @@ export function ModuleGrid() {
                   aria-valuenow={done}
                 >
                   <div
-                    className="h-full rounded-full bg-primary transition-[width] duration-500"
+                    className="h-full rounded-full bg-signal transition-[width] duration-500"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
@@ -158,7 +158,7 @@ export function ModuleGrid() {
 
         <aside className="flex h-full flex-col rounded-2xl border border-dashed border-line-strong bg-surface/50 p-5">
           <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
-            Build status · Phase 1
+            Course map · 5 modules
           </p>
           <h3 className="mt-4 text-[19px] font-semibold tracking-tight text-foreground">
             Abhi kya live hai?
@@ -179,11 +179,11 @@ export function ModuleGrid() {
           <div className="mt-5 border-t border-line pt-4">
             <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">Next up</p>
             <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
-              Baaki topics ke notes aur Stack/Queue, Tree/BST, Sorting &amp; Hashing ke 3D labs
-              Phase 2 me aayenge.
+              Har syllabus topic ka guided lesson ab course navigation se available hai. Array aur
+              Singly Linked List ke liye operation-by-operation 3D labs bhi hain.
             </p>
             <p className="mt-3 font-mono text-[11px] text-primary">
-              3 / {TOTAL_TOPICS} topics have live content
+              {TOTAL_TOPICS} / {TOTAL_TOPICS} syllabus topics mapped
             </p>
           </div>
         </aside>

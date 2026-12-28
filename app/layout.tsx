@@ -24,16 +24,17 @@ export const metadata: Metadata = {
     template: '%s · DSA UNIVERSE',
   },
   description:
-    'Learn the MAKAUT R25 Data Structures & Algorithms syllabus by seeing it run: interactive 3D Array and Singly Linked List labs, Hinglish explanations, pseudocode and exam-ready notes.',
+    'Study Data Structures, Algorithms and Artificial Intelligence from first principles to advanced reasoning through interactive 3D labs, proof notes and worked examples.',
   keywords: [
     'DSA',
     'data structures',
     'algorithms',
     '3D visualizer',
-    'MAKAUT R25',
     'linked list',
     'array',
     'Hinglish',
+    'artificial intelligence',
+    'program correctness',
   ],
   generator: 'v0.app',
   icons: {
@@ -54,16 +55,16 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'DSA UNIVERSE — Interactive 3D DSA Learning Platform',
+    title: 'DSA UNIVERSE — Interactive DSA + AI Learning Platform',
     description:
-      'Five modules, 55 topics, interactive 3D labs and Hinglish explanations for the MAKAUT R25 CSE syllabus.',
+      'Learn DSA and AI with 3D visualizations, proof-oriented notes, worked examples and adaptive topic navigation.',
     type: 'website',
   },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#050b1a',
+  themeColor: '#050914',
 }
 
 export default function RootLayout({

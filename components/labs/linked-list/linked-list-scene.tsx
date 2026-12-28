@@ -262,7 +262,7 @@ function NodePointer({
       {kind === 'head' && (
         <mesh position={[0, 1.09, 0.12]} rotation={[Math.PI, 0, 0]}>
           <coneGeometry args={[0.085, 0.2, 4]} />
-          <meshStandardMaterial color="#29e2ff" emissive="#29e2ff" emissiveIntensity={1.7} />
+          <meshStandardMaterial color="#4ade80" emissive="#22c55e" emissiveIntensity={1.7} />
         </mesh>
       )}
       <SceneChip
@@ -289,8 +289,8 @@ function PendingNode({ value }: { value: number }) {
     <group ref={group} position={[PENDING_X, 2.3, 0]}>
       <RoundedBox args={[0.98, 0.94, 0.78]} radius={0.09} smoothness={4}>
         <meshStandardMaterial
-          color="#0f4460"
-          emissive="#29e2ff"
+          color="#1e3a5f"
+          emissive="#3b82f6"
           emissiveIntensity={0.85}
           roughness={0.35}
           metalness={0.3}

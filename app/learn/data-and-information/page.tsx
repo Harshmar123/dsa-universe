@@ -20,7 +20,7 @@ import { TOTAL_TOPICS } from '@/lib/curriculum'
 export const metadata: Metadata = {
   title: 'Data and Information — Lesson 01',
   description:
-    'Module 1, Topic 1 of the MAKAUT R25 DSA syllabus: data vs information, the data processing cycle, an interactive demo, exam-ready definitions and a self-check quiz — explained in Hinglish.',
+    'Start a Data Structures and Algorithms course with data vs information, an interactive example, formal definitions and a self-check quiz.',
 }
 
 const TOPIC_ID = 'data-and-information'
@@ -421,10 +421,10 @@ export default function DataAndInformationLessonPage() {
           </LessonSection>
 
           {/* 08 Exam corner */}
-          <LessonSection id="exam-corner" step="08" title="MAKAUT exam corner">
+          <LessonSection id="exam-corner" step="08" title="Assessment corner">
             <p className="rounded-lg border border-line bg-background/60 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
               Neeche diye questions syllabus aur university pattern ke hisaab se banaye gaye
-              practice questions hain — ye actual MAKAUT previous-year paper nahi hain. Answers
+              practice questions hain — ye kisi university ke actual previous-year paper nahi hain. Answers
               par click karke model answer dekho.
             </p>
 
@@ -523,17 +523,16 @@ export default function DataAndInformationLessonPage() {
                 Data Type, Abstract Data Type and Data Structure
               </p>
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-                Iska full lesson Phase 2 me aayega. Tab tak Array aur Linked List ke 3D labs
-                chala lo.
+                Agle topic me data types, ADTs aur data structures ke roles aur examples samjho.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <LessonCompleteButton topicId={TOPIC_ID} />
               <Link
-                href="/labs/array"
+                href="/learn/data-type-abstract-data-type-and-data-structure"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[13.5px] font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary/60"
               >
-                Array 3D Lab kholo
+                Agla topic padho
                 <ArrowUpRight className="size-4" />
               </Link>
             </div>

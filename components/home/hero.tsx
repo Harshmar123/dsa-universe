@@ -1,13 +1,14 @@
-import { ArrowRight, BookOpen, GitBranch, Play } from 'lucide-react'
+import { ArrowRight, BookOpen, Brain, GitBranch, Play } from 'lucide-react'
 import Link from 'next/link'
 
 import { MemoryTape } from '@/components/home/memory-tape'
-import { LIVE_LAB_COUNT, MODULES, TOTAL_LECTURES, TOTAL_TOPICS } from '@/lib/curriculum'
+import { LIVE_LAB_COUNT, MODULES, TOTAL_TOPICS } from '@/lib/curriculum'
+import { AI_TOPIC_COUNT } from '@/lib/ai-curriculum'
 
 const STATS = [
-  { value: String(MODULES.length).padStart(2, '0'), label: 'Modules' },
-  { value: String(TOTAL_TOPICS), label: 'Syllabus topics' },
-  { value: String(TOTAL_LECTURES), label: 'Lecture hours' },
+  { value: String(MODULES.length).padStart(2, '0'), label: 'DSA modules' },
+  { value: String(TOTAL_TOPICS), label: 'DSA topics' },
+  { value: String(AI_TOPIC_COUNT), label: 'AI topics' },
   { value: String(LIVE_LAB_COUNT).padStart(2, '0'), label: 'Live 3D labs' },
 ]
 
@@ -20,18 +21,18 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_60%_at_70%_0%,rgba(41,226,255,0.12),transparent_70%)]"
+        className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_60%_at_70%_0%,rgba(37,99,235,0.12),transparent_70%)]"
       />
 
       <div className="relative mx-auto grid w-full max-w-[1240px] gap-11 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-16 lg:pb-16">
         <div className="flex flex-col justify-center gap-6 lg:col-span-7">
           <p className="inline-flex w-fit flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[10.5px] tracking-[0.14em] text-muted-foreground uppercase">
-            <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-primary" />
-            MAKAUT R25 · B.Tech CSE
+            <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-signal" />
+            COMPUTER SCIENCE · DSA + AI
             <span aria-hidden="true" className="text-faint">
               /
             </span>
-            Phase 1 demo live
+            {TOTAL_TOPICS + AI_TOPIC_COUNT} guided topics
           </p>
 
           <div className="flex flex-col gap-4">
@@ -43,16 +44,15 @@ export function Hero() {
               Data structures ko ratna nahi — chalte hue dekhna hai.
             </p>
             <p className="max-w-xl text-pretty text-[14.5px] leading-relaxed text-muted-foreground sm:text-[15px]">
-              Array ka memory shift aur linked list ka pointer rewire, sab kuch step-by-step 3D me.
-              Har step ke saath Hinglish explanation, highlight hoti pseudocode line aur exam-ready
-              complexity — poora R25 syllabus, zero se.
+              DSA aur Artificial Intelligence ko intuition se formal reasoning tak padho. Har
+              topic me 3D concept lab, worked examples, complexity aur deeper proof notes hain.
             </p>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/labs/array"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-[14.5px] font-semibold text-primary-foreground shadow-[0_0_34px_-10px_rgba(41,226,255,0.9)] transition-[transform,background-color] outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.99]"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-[14.5px] font-semibold text-primary-foreground shadow-[0_0_34px_-10px_rgba(37,99,235,0.45)] transition-[transform,background-color] outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.99]"
             >
               <Play className="size-4 fill-current" />
               Array 3D Lab kholo
@@ -64,6 +64,14 @@ export function Hero() {
             >
               <BookOpen className="size-4" />
               Lesson 01 padho
+            </Link>
+            <Link
+              href="/ai"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-signal/40 bg-signal/10 px-5 text-[14.5px] font-medium text-foreground transition-colors outline-none hover:border-signal/70 hover:text-signal focus-visible:ring-2 focus-visible:ring-primary/60"
+            >
+              <Brain className="size-4" />
+              AI Foundations
+              <ArrowRight className="size-4" />
             </Link>
           </div>
 
@@ -94,7 +102,7 @@ export function Hero() {
                   dsa-universe / array.stage
                 </span>
                 <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-primary uppercase">
-                  <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-primary" />
+                  <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-signal" />
                   Live
                 </span>
               </header>

@@ -100,8 +100,8 @@ export function SceneLights() {
     <>
       <ambientLight intensity={0.9} />
       <directionalLight position={[4, 9, 6]} intensity={1.6} color="#d7ecff" />
-      <pointLight position={[-7, 4, 6]} intensity={55} color="#29e2ff" distance={24} decay={2} />
-      <pointLight position={[7, 2, -4]} intensity={35} color="#5b9bff" distance={22} decay={2} />
+      <pointLight position={[-7, 4, 6]} intensity={55} color="#22c55e" distance={24} decay={2} />
+      <pointLight position={[7, 2, -4]} intensity={35} color="#3b82f6" distance={22} decay={2} />
     </>
   )
 }
@@ -112,9 +112,9 @@ export function SceneGrid() {
       position={[0, -1.35, 0]}
       args={[30, 30]}
       cellSize={1}
-      cellColor="#0e2444"
+      cellColor="#1e3a5f"
       sectionSize={3}
-      sectionColor="#173e69"
+      sectionColor="#2563eb"
       fadeDistance={22}
       fadeStrength={1.7}
       infiniteGrid

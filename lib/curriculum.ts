@@ -17,7 +17,7 @@ export type CourseModule = {
   topics: Topic[]
 }
 
-export const MODULES: CourseModule[] = [
+const MODULE_DEFINITIONS: CourseModule[] = [
   {
     id: 1,
     code: 'M1',
@@ -26,7 +26,7 @@ export const MODULES: CourseModule[] = [
     lectures: 4,
     summary: 'Data se information tak, ADT se Big-O tak — algorithm ki neev yahan padhti hai.',
     status: 'lesson',
-    statusLabel: 'Lesson 01 live',
+    statusLabel: '10 topics live',
     topics: [
       {
         title: 'Data and Information',
@@ -39,6 +39,8 @@ export const MODULES: CourseModule[] = [
       { title: 'Algorithms and Programs' },
       { title: 'Algorithm Representation' },
       { title: 'Algorithm Analysis' },
+      { title: 'Correctness Proofs and Loop Invariants' },
+      { title: 'Induction and Recurrence Analysis' },
       { title: 'Asymptotic Notations' },
     ],
   },
@@ -50,7 +52,7 @@ export const MODULES: CourseModule[] = [
     lectures: 9,
     summary: 'Array ki contiguous memory aur linked list ke pointers — dono ke 3D labs live hain.',
     status: 'labs',
-    statusLabel: '2 labs live',
+    statusLabel: '11 topics live',
     topics: [
       { title: 'List / Linear List ADT' },
       { title: 'Sequential and Linked Representation' },
@@ -76,8 +78,8 @@ export const MODULES: CourseModule[] = [
     subtitle: 'Stacks, recursion, queues and deques',
     lectures: 6,
     summary: 'Stack, queue, recursion aur Tower of Hanoi — LIFO aur FIFO ka poora khel.',
-    status: 'upcoming',
-    statusLabel: 'Phase 2',
+    status: 'lesson',
+    statusLabel: '11 lessons',
     topics: [
       { title: 'Stack ADT' },
       { title: 'Stack Using Array and Linked List' },
@@ -99,8 +101,8 @@ export const MODULES: CourseModule[] = [
     subtitle: 'Trees, heaps and graph structures',
     lectures: 9,
     summary: 'Binary tree se AVL, heap aur graphs tak — hierarchy aur networks ko dekho.',
-    status: 'upcoming',
-    statusLabel: 'Phase 2',
+    status: 'lesson',
+    statusLabel: '13 lessons',
     topics: [
       { title: 'Tree Terminology and Binary Trees' },
       { title: 'Binary Tree Representation' },
@@ -124,8 +126,8 @@ export const MODULES: CourseModule[] = [
     subtitle: 'Ordering, lookup and hashing',
     lectures: 8,
     summary: 'Bubble se Quick sort, binary search se hashing — comparisons live count honge.',
-    status: 'upcoming',
-    statusLabel: 'Phase 2',
+    status: 'lesson',
+    statusLabel: '12 lessons',
     topics: [
       { title: 'Sorting Fundamentals' },
       { title: 'Bubble Sort' },
@@ -143,6 +145,24 @@ export const MODULES: CourseModule[] = [
   },
 ]
 
+export function topicSlug(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/\+/g, ' plus ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+export const MODULES: CourseModule[] = MODULE_DEFINITIONS.map((module) => ({
+  ...module,
+  topics: module.topics.map((topic) => ({
+    ...topic,
+    href: topic.href ?? `/learn/${topicSlug(topic.title)}`,
+    kind: topic.kind ?? 'lesson',
+  })),
+}))
+
 /** Progress ids reuse the final URL segment, e.g. /learn/data-and-information → data-and-information. */
 export function topicIdFromHref(href?: string) {
   if (!href) return null
@@ -158,12 +178,10 @@ export const LIVE_LAB_COUNT = MODULES.reduce(
   0,
 )
 
-/** Topics that already have content, used for the progress denominator of real pages. */
-export const LIVE_TOPIC_IDS = [
-  'data-and-information',
-  'array',
-  'linked-list',
-] as const
+/** All syllabus topics now have a lesson route or an interactive lab. */
+export const LIVE_TOPIC_IDS = MODULES.flatMap((module) =>
+  module.topics.map((topic) => topicIdFromHref(topic.href)).filter((id): id is string => Boolean(id)),
+)
 
 export function getModuleByNumber(id: number) {
   return MODULES.find((module) => module.id === id)

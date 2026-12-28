@@ -17,9 +17,9 @@ function ArrayMini() {
             value === null
               ? 'border-dashed border-line text-faint'
               : index === 1
-                ? 'border-violet/60 bg-violet/15 text-violet'
+                ? 'border-primary/60 bg-primary/15 text-primary'
                 : index === 2
-                  ? 'border-primary/65 bg-primary/15 text-primary shadow-[0_0_22px_-8px_rgba(41,226,255,0.9)]'
+                  ? 'border-primary/65 bg-primary/15 text-primary shadow-[0_0_22px_-8px_rgba(37,99,235,0.35)]'
                   : 'border-line bg-surface-2 text-foreground',
           )}
         >
@@ -121,13 +121,13 @@ export function LabSection() {
           <Link
             key={lab.href}
             href={lab.href}
-            className="group flex flex-col gap-5 rounded-2xl border border-line bg-surface/85 p-5 transition-[border-color,transform,box-shadow] duration-200 outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_28px_70px_-46px_rgba(41,226,255,0.65)] focus-visible:ring-2 focus-visible:ring-primary/60 sm:p-6"
+            className="group flex flex-col gap-5 rounded-2xl border border-line bg-surface/85 p-5 transition-[border-color,transform,box-shadow] duration-200 outline-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_28px_70px_-46px_rgba(37,99,235,0.32)] focus-visible:ring-2 focus-visible:ring-primary/60 sm:p-6"
           >
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
                 Lab {lab.index} · {lab.module}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-primary uppercase">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-signal/35 bg-signal/10 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-signal uppercase">
                 <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-primary" />
                 Live
               </span>

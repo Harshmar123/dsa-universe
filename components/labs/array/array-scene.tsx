@@ -162,7 +162,7 @@ function IndexPointer({ index, label }: { index: number; label: string }) {
     <group ref={group} position={[targetX, 0, 0]}>
       <mesh position={[0, 1.05, 0.1]} rotation={[Math.PI, 0, 0]}>
         <coneGeometry args={[0.1, 0.24, 4]} />
-        <meshStandardMaterial color="#29e2ff" emissive="#29e2ff" emissiveIntensity={1.8} />
+        <meshStandardMaterial color="#4ade80" emissive="#22c55e" emissiveIntensity={1.8} />
       </mesh>
       <SceneChip position={[0, 1.42, 0.1]} color={TEXT_COLOR.primary} size={0.185}>
         {label}

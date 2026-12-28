@@ -1,0 +1,1335 @@
+[
+  {
+    "title": "Module 1 · Introduction to Artificial Intelligence",
+    "subtitle": "What AI means, what it can do, and how to reason about its limits",
+    "topics": [
+      {
+        "title": "What Is Artificial Intelligence?",
+        "goal": "Define AI as the study and engineering of systems that perceive, reason, learn or act toward goals.",
+        "theory": "Artificial intelligence is a field of computer science concerned with designing systems that perform tasks requiring capabilities such as perception, language, learning, planning and decision-making. There is no single test that captures every form of intelligence; define the task and evidence of success.",
+        "definition": "An AI system maps observations and internal state to predictions, decisions or actions that advance an objective under stated constraints.",
+        "steps": [
+          "Name the task and environment.",
+          "Identify the available observations and actions.",
+          "State the objective and constraints.",
+          "Choose a method and define measurable evidence of success."
+        ],
+        "example": "A route planner observes a road network and traffic estimates, then selects a route minimizing predicted travel time. It is intelligent for this bounded task; it does not understand every aspect of travel.",
+        "advanced": "The rational-agent view evaluates behavior relative to a performance measure, available evidence and computational limits—not by claiming human-like consciousness.",
+        "pitfalls": "Do not equate AI with human-level general intelligence, consciousness, or a single algorithm. A system may be impressive on a benchmark and still fail outside its tested distribution.",
+        "takeaway": "Always specify the task, operating conditions, objective and failure costs before calling a system intelligent.",
+        "challenge": "Define a performance measure and two failure cases for an AI-based campus navigation assistant.",
+        "complexity": "Task-dependent; specify the model and input size",
+        "space": "Task- and model-dependent",
+        "properties": "Success criteria must be explicit",
+        "lab": "agent"
+      },
+      {
+        "title": "Goals, Approaches and Evaluation of AI",
+        "goal": "Connect the goal of an AI system to a method and a testable evaluation.",
+        "theory": "AI research includes acting humanly, thinking humanly, reasoning correctly and acting rationally. Modern engineering commonly formulates a task, selects a representation and algorithm, and evaluates outcomes using task-specific metrics, baselines and constraints.",
+        "definition": "An AI objective is an explicit criterion used to compare system outcomes; an evaluation protocol measures that criterion on data or environments not used to tune the final result.",
+        "steps": [
+          "Translate the user need into an operational task.",
+          "Choose outcome metrics and a baseline.",
+          "Account for latency, cost, safety and affected groups.",
+          "Evaluate on representative cases and inspect failures."
+        ],
+        "example": "For spam filtering, accuracy alone can hide missed spam when spam is rare. Precision, recall, false-positive cost and a held-out test set give a more useful evaluation.",
+        "advanced": "Optimization targets are proxies. Reward hacking and distribution shift arise when a system optimizes the measured objective but misses the intended real-world goal.",
+        "pitfalls": "A high score does not prove fairness, safety, causality or generalization. Never select a metric after seeing test results without disclosing that choice.",
+        "takeaway": "Measure what matters, compare with a baseline, and examine errors rather than reporting one score alone.",
+        "challenge": "Choose metrics for a medical screening tool and explain why false negatives and false positives have different costs.",
+        "complexity": "Evaluation cost depends on examples, model and metric",
+        "space": "Depends on stored predictions and model",
+        "properties": "Report the evaluation protocol and limits",
+        "lab": "pipeline"
+      },
+      {
+        "title": "History and Evolution of AI",
+        "goal": "Trace major shifts from symbolic reasoning to data-driven and hybrid systems.",
+        "theory": "AI developed through formal logic, early neural models, search and symbolic knowledge systems, expert systems, statistical machine learning, deep learning and large-scale foundation models. Progress has been uneven, shaped by data, compute, algorithms, funding and realistic evaluation.",
+        "definition": "An AI paradigm is a family of representations and methods used to build intelligent behavior, such as explicit symbols and rules or parameters learned from examples.",
+        "steps": [
+          "Symbolic systems encode facts and rules explicitly.",
+          "Statistical learning estimates patterns from data.",
+          "Deep learning composes learned representations across layers.",
+          "Current systems combine learned components with tools, retrieval, rules and human oversight."
+        ],
+        "example": "A rule-based diagnosis system asks whether explicit symptoms satisfy encoded rules; a learned classifier estimates disease risk from examples. Both need validation and can fail for different reasons.",
+        "advanced": "Historical progress is not a linear march toward general intelligence. Benchmark gains can coexist with brittleness, data dependence and poor transfer.",
+        "pitfalls": "Do not describe a technique as obsolete merely because a newer one exists; structured rules remain useful when requirements are auditable and narrow.",
+        "takeaway": "Choose a paradigm for the constraints and evidence of the task, not for its novelty.",
+        "challenge": "Compare a rule-based and a learned approach for a policy compliance checker.",
+        "complexity": "Varies by approach",
+        "space": "Varies by approach",
+        "properties": "Historical milestones are contextual, not guarantees"
+      },
+      {
+        "title": "Narrow, General and Super AI",
+        "goal": "Distinguish deployed task-specific AI from hypothetical broad capabilities.",
+        "theory": "Narrow AI is designed for a bounded range of tasks. Artificial general intelligence (AGI) describes a hypothetical system with broad, flexible competence across many domains. Superintelligence is a hypothetical capability exceeding humans across most relevant domains. AGI and superintelligence have no universally accepted operational test.",
+        "definition": "These labels describe the breadth and level of capability claimed; they do not by themselves specify architecture, consciousness or safety.",
+        "steps": [
+          "List the tasks the system can perform.",
+          "Test transfer to unfamiliar tasks and environments.",
+          "Check whether tool use or human support is required.",
+          "Separate demonstrated capability from forecasts and speculation."
+        ],
+        "example": "A chess engine can exceed world champions at chess yet fail at ordinary conversation without a separate language system: a clear example of narrow competence.",
+        "advanced": "Capability is multidimensional: transfer, autonomy, reliability, planning horizon and resource use should be assessed separately.",
+        "pitfalls": "Do not infer AGI from fluent text, a single benchmark, or anthropomorphic language. Do not treat a forecast as an observed capability.",
+        "takeaway": "Describe tested capabilities and limits instead of relying on broad labels.",
+        "challenge": "Design three tests that would distinguish a task-specialized assistant from a system with robust cross-domain transfer.",
+        "complexity": "Not applicable; this is a capability taxonomy",
+        "space": "Not applicable",
+        "properties": "AGI has no consensus benchmark"
+      },
+      {
+        "title": "Human and Artificial Intelligence",
+        "goal": "Compare strengths without treating either human or machine performance as uniform.",
+        "theory": "People bring embodied experience, social context, flexible goals and responsibility, while computational systems can process large datasets consistently and rapidly. Both can make errors; their error patterns, incentives, access to context and accountability differ.",
+        "definition": "A human-AI comparison is meaningful only for a defined task, population, operating conditions and outcome measure.",
+        "steps": [
+          "Define the task and who is affected.",
+          "Compare human-only, AI-only and assisted workflows.",
+          "Measure quality, time, accessibility and error costs.",
+          "Decide who reviews, overrides and remains accountable."
+        ],
+        "example": "An image model may flag suspicious scans quickly; a clinician integrates history, uncertainty and patient preferences before acting.",
+        "advanced": "Automation changes the work system: over-reliance, alert fatigue and skill atrophy can make a human-AI team less reliable than either component in isolation.",
+        "pitfalls": "Avoid claims that AI is always objective or that humans are always better. Benchmark parity does not settle whether deployment is appropriate.",
+        "takeaway": "Evaluate the complete human-AI workflow, including responsibility and the right to contest an outcome.",
+        "challenge": "Identify a task where AI should advise but not decide, and justify the boundary.",
+        "complexity": "Depends on the task and system",
+        "space": "Depends on the task and system",
+        "properties": "Human oversight must have authority and context"
+      },
+      {
+        "title": "AI Applications and AI for Social Good",
+        "goal": "Assess useful applications together with access, risks and affected communities.",
+        "theory": "AI is used in health, agriculture, transport, education, accessibility, science and public services. Social benefit depends on whether a system addresses a real need, works for the intended population, is accessible, and does not shift unacceptable risks to vulnerable groups.",
+        "definition": "A socially beneficial AI deployment produces a measurable public benefit while respecting rights, safety, privacy, inclusion and meaningful human accountability.",
+        "steps": [
+          "Co-design the problem with affected people.",
+          "Check whether AI is needed versus a simpler intervention.",
+          "Assess data quality, representativeness and consent.",
+          "Pilot, monitor harms and provide a remedy or opt-out."
+        ],
+        "example": "A crop disease assistant can help identify leaf symptoms, but a useful deployment also needs local-language support, uncertainty warnings and affordable access to expert help.",
+        "advanced": "Evaluate distributional effects: who benefits, who bears errors, who controls data, and what happens when infrastructure or connectivity is unavailable.",
+        "pitfalls": "A benevolent goal does not make a system harmless. Do not use sensitive data or automated eligibility decisions without a lawful, transparent and contestable process.",
+        "takeaway": "Social good is an outcome to demonstrate with communities, not a label attached to a model.",
+        "challenge": "Propose a small, measurable pilot for an AI accessibility tool and list two safeguards.",
+        "complexity": "Depends on the application",
+        "space": "Depends on the application",
+        "properties": "Assess benefits and harms across groups"
+      }
+    ]
+  },
+  {
+    "title": "Module 2 · Intelligent Agents and Logic-Based Thinking",
+    "subtitle": "Agents, environments, symbolic knowledge, logic and inference",
+    "topics": [
+      {
+        "title": "Intelligent Systems, Agents and Environments",
+        "goal": "Model an agent as a system that senses an environment and chooses actions.",
+        "theory": "An agent receives percepts through sensors and affects its environment through actuators. Its agent function maps percept history to an action. The environment includes everything external that influences outcomes.",
+        "definition": "An agent is an entity that selects actions based on percepts to pursue a specified performance objective.",
+        "steps": [
+          "Name the agent and its boundary.",
+          "List sensors, percepts, actions and actuators.",
+          "Describe environment states and transition effects.",
+          "Specify the performance measure and constraints."
+        ],
+        "example": "A delivery robot senses position and obstacles, chooses move/turn/stop actions, and is evaluated on safe, timely delivery—not merely distance traveled.",
+        "advanced": "A policy maps states or histories to actions; a partially observable agent may need an internal belief state because one percept does not reveal the full world.",
+        "pitfalls": "Do not confuse the agent's internal model with the actual environment. An action can change the world and invalidate old observations.",
+        "takeaway": "Use an explicit agent-environment boundary before choosing an algorithm.",
+        "challenge": "Specify sensors, actions, environment and performance measure for an adaptive traffic signal.",
+        "complexity": "Depends on policy representation and state space",
+        "space": "May include state or belief representation",
+        "properties": "Actions affect future observations",
+        "lab": "agent"
+      },
+      {
+        "title": "PEAS and Environment Properties",
+        "goal": "Specify an AI task using Performance, Environment, Actuators and Sensors.",
+        "theory": "PEAS makes task assumptions explicit. Environments are also described as fully/partially observable, deterministic/stochastic, episodic/sequential, static/dynamic, discrete/continuous, and single-/multi-agent.",
+        "definition": "A PEAS specification is a tuple of performance measure, environment, actuators and sensors used to frame an agent task.",
+        "steps": [
+          "Write measurable performance outcomes.",
+          "Describe relevant world entities and dynamics.",
+          "List the actions the agent can execute.",
+          "List observations and classify uncertainty, time and other agents."
+        ],
+        "example": "For a vacuum agent: performance includes cleanliness, time and energy; environment is rooms and dirt; actuators are movement and suction; sensors report location and dirt.",
+        "advanced": "The classification drives the solution: partial observability motivates memory or belief states; sequential tasks require planning over future consequences.",
+        "pitfalls": "A vague measure such as 'do well' gives the agent no operational objective. The same task can change category under new sensors or assumptions.",
+        "takeaway": "A good PEAS model exposes assumptions before implementation.",
+        "challenge": "Classify a chess environment and explain why it is adversarial, sequential and fully observable under standard rules.",
+        "complexity": "Not applicable; task specification",
+        "space": "Not applicable",
+        "properties": "Classification depends on stated assumptions",
+        "lab": "agent"
+      },
+      {
+        "title": "Rational Agents and Rule-Based Decision Making",
+        "goal": "Choose actions from evidence using rules while distinguishing rationality from omniscience.",
+        "theory": "A rational agent selects an action expected to maximize its performance measure given percept history, built-in knowledge and available actions. A rule-based agent uses condition-action rules; rule priority, conflicts and missing cases need explicit handling.",
+        "definition": "Rationality means choosing the best expected action given what the agent has observed and the resources available—not guaranteeing a successful outcome.",
+        "steps": [
+          "Observe and encode the current state.",
+          "Match applicable conditions to rules.",
+          "Resolve conflicts using a defined priority.",
+          "Choose and execute an action; observe its result and update state."
+        ],
+        "example": "IF smoke_detected AND occupancy_unknown THEN raise_alarm_and_request_review. The rule acts cautiously without claiming to know whether anyone is present.",
+        "advanced": "Expected utility handles uncertainty; bounded rationality accounts for limited computation. A policy should specify safe fallback behavior when no rule matches.",
+        "pitfalls": "Rules can conflict, become incomplete or encode biased policy. Do not describe a rational action as omniscient or guaranteed correct.",
+        "takeaway": "Make evidence, rule precedence, uncertainty and fallback behavior inspectable.",
+        "challenge": "Write two potentially conflicting rules for a thermostat and define a safe conflict-resolution policy.",
+        "complexity": "Rule lookup depends on representation; naive scan O(R)",
+        "space": "O(R) for R stored rules",
+        "properties": "Explicit rules are inspectable, not automatically correct",
+        "lab": "agent"
+      },
+      {
+        "title": "Symbolic AI and Knowledge Representation",
+        "goal": "Represent facts, objects and relationships explicitly so an inference procedure can use them.",
+        "theory": "Symbolic AI represents knowledge with symbols and formal structures such as logic, rules, frames or ontologies. A knowledge base stores assertions; an inference engine derives consequences under specified rules.",
+        "definition": "A knowledge representation is a formal vocabulary and set of structures that encode domain entities, relations, constraints and facts.",
+        "steps": [
+          "Choose domain concepts and a vocabulary.",
+          "Encode facts and rules.",
+          "Check consistency and scope.",
+          "Apply an inference procedure and inspect its justification."
+        ],
+        "example": "Facts: Enrolled(Ada, CS101), Prerequisite(CS101, CS100). A rule can derive an eligible course relation only if all required facts are present.",
+        "advanced": "Representation choices affect expressiveness, decidability and explanation. Classical logic permits the principle of explosion from inconsistency; practical systems need conflict management.",
+        "pitfalls": "A knowledge base reflects what was encoded, not all real-world truth. Missing facts are not automatically false unless a closed-world assumption is explicitly chosen.",
+        "takeaway": "Separate the knowledge model from the inference mechanism and state assumptions.",
+        "challenge": "Represent two facts and one rule for course prerequisites, then show a valid derived conclusion.",
+        "complexity": "Inference complexity depends on the logic and query",
+        "space": "Depends on facts, rules and indexes",
+        "properties": "Meaning follows the chosen formal semantics",
+        "lab": "logic"
+      },
+      {
+        "title": "Propositional Logic: Syntax, Semantics and Truth Tables",
+        "goal": "Build well-formed propositions and evaluate them under truth assignments.",
+        "theory": "Propositional variables denote statements that are true or false. Connectives include NOT (¬), AND (∧), OR (∨), implication (→) and biconditional (↔). A truth assignment gives each variable a truth value; semantics determine the compound formula's value.",
+        "definition": "A proposition is a declarative statement with a truth value; a well-formed formula is constructed from variables using valid logical connectives and parentheses.",
+        "steps": [
+          "Identify atomic propositions.",
+          "Translate natural-language claims and scope.",
+          "Apply connective truth rules or construct a truth table.",
+          "Check satisfiability, validity or equivalence over all assignments."
+        ],
+        "example": "For P = raining and Q = road_wet, P→Q is false only when P is true and Q is false. It does not assert that rain is the only cause of a wet road.",
+        "advanced": "A formula with k independent variables has 2^k truth assignments. SAT asks whether at least one assignment satisfies a formula; tautology asks whether all assignments do.",
+        "pitfalls": "Material implication is not ordinary causal language. Distinguish P→Q from Q→P, and use parentheses to avoid ambiguous scope.",
+        "takeaway": "Translate first, then evaluate using formal semantics—not intuition about the English sentence.",
+        "challenge": "Determine whether (P ∧ (P→Q))→Q is a tautology and justify it with a truth table or inference rule.",
+        "complexity": "A direct truth table takes O(2^k) rows for k variables",
+        "space": "O(k) per assignment, or O(2^k) to store all rows",
+        "properties": "Exponential truth-table enumeration",
+        "lab": "logic"
+      },
+      {
+        "title": "Propositional Knowledge Representation and Inference",
+        "goal": "Encode facts and derive conclusions using sound inference rules.",
+        "theory": "A propositional knowledge base is a set of formulas. Inference rules such as modus ponens derive conclusions that follow from premises. Soundness means derived conclusions are semantically entailed; completeness means every entailed conclusion is derivable by the procedure.",
+        "definition": "KB entails α when every truth assignment satisfying KB also satisfies α, written KB ⊨ α.",
+        "steps": [
+          "Translate facts and rules into formulas.",
+          "Choose a query.",
+          "Apply a sound inference rule or test entailment.",
+          "Record premises and the derivation supporting the answer."
+        ],
+        "example": "From P and P→Q, derive Q by modus ponens. If either premise is absent, the conclusion is not established by this argument.",
+        "advanced": "Resolution refutation converts formulas to conjunctive normal form and proves entailment by showing KB ∧ ¬query is unsatisfiable.",
+        "pitfalls": "A syntactically plausible conclusion may not follow. A sound engine cannot repair incorrect, stale or incomplete premises.",
+        "takeaway": "For every answer, distinguish what the knowledge base states from what the inference rules prove.",
+        "challenge": "Given A→B, B→C and A, show the derivation of C and identify each rule.",
+        "complexity": "General propositional satisfiability is NP-complete",
+        "space": "Depends on the search and proof representation",
+        "properties": "Soundness and completeness depend on the procedure",
+        "lab": "logic"
+      },
+      {
+        "title": "First-Order Predicate Logic",
+        "goal": "Represent objects, properties and quantified relationships beyond whole-statement variables.",
+        "theory": "First-order logic uses constants, variables, predicates, functions, connectives and quantifiers. ∀x means every object in the domain; ∃x means at least one. The domain and quantifier scope are part of the meaning.",
+        "definition": "A first-order formula is built from predicates over terms with logical connectives and quantifiers interpreted over a specified domain.",
+        "steps": [
+          "Specify the domain and predicates.",
+          "Translate quantifier scope carefully.",
+          "Check free versus bound variables.",
+          "Evaluate or reason using the intended interpretation."
+        ],
+        "example": "∀x(Student(x)→HasID(x)) says every student has an ID. ∃x(Student(x)∧HasID(x)) says at least one student has one.",
+        "advanced": "Quantifier order matters: ∀x∃y Advises(y,x) allows a different advisor per student; ∃y∀x Advises(y,x) requires one advisor for every student.",
+        "pitfalls": "Do not swap quantifiers, omit a domain, or confuse implication with conjunction when translating statements.",
+        "takeaway": "State the domain, bind every variable and preserve quantifier order.",
+        "challenge": "Translate 'every course has at least one enrolled student' and contrast it with 'there is one student enrolled in every course.'",
+        "complexity": "First-order entailment is undecidable in general",
+        "space": "Depends on grounding, search and proof strategy",
+        "properties": "Quantifier scope changes meaning",
+        "lab": "logic"
+      },
+      {
+        "title": "First-Order Inference, Unification and Answer Extraction",
+        "goal": "Apply substitutions and inference to answer queries from predicate facts and rules.",
+        "theory": "Unification finds a substitution that makes two expressions identical, subject to consistent variable bindings. Forward chaining derives consequences from facts; backward chaining works from a query toward supporting rules and facts.",
+        "definition": "A substitution θ unifies expressions s and t when sθ = tθ; a most general unifier makes the fewest commitments needed for unification.",
+        "steps": [
+          "Standardize rule variables apart.",
+          "Match predicate and argument structure.",
+          "Find a consistent unifier.",
+          "Apply the substitution and derive or return the justified answer."
+        ],
+        "example": "Likes(x,Tea) unifies with Likes(Mira,y) using {x/Mira, y/Tea}. If Likes(Mira,Tea) is known, the query has the answer Mira for the variable x.",
+        "advanced": "Resolution with unification is a central first-order proof technique. Practical logic programs also need termination controls and careful handling of recursion.",
+        "pitfalls": "Substitutions must be consistent; a variable cannot be assigned incompatible values. An extracted answer is only as reliable as its premises and proof.",
+        "takeaway": "Show the substitution and rule application so an answer can be audited.",
+        "challenge": "Unify Parent(x, Riya) with Parent(Aman, y), then state the most general substitution.",
+        "complexity": "Unification is efficient; full first-order inference can be undecidable",
+        "space": "Depends on proof search and generated substitutions",
+        "properties": "Answer extraction requires a query and supporting derivation",
+        "lab": "logic"
+      }
+    ]
+  },
+  {
+    "title": "Module 3 · AI Branches and Perception",
+    "subtitle": "Understand the major approaches, their inputs, outputs and limits",
+    "topics": [
+      {
+        "title": "Machine Learning",
+        "goal": "Explain how a model learns a mapping or structure from examples.",
+        "theory": "Machine learning studies algorithms that improve performance on a task through experience. A model's parameters are estimated from data under an objective; training performance alone does not show generalization.",
+        "definition": "A learning algorithm uses data or interaction to select a model whose measured performance improves on a defined task.",
+        "steps": [
+          "Define target task and metric.",
+          "Prepare training examples without leaking held-out information.",
+          "Fit model parameters.",
+          "Evaluate on separate data and inspect errors."
+        ],
+        "example": "A classifier learns from labeled email examples to predict spam probability for a new email.",
+        "advanced": "Generalization depends on data distribution, model capacity, objective, regularization and evaluation design—not merely dataset size.",
+        "pitfalls": "Correlation is not causation; high training accuracy can indicate overfitting. A model may fail when deployment data shifts.",
+        "takeaway": "Keep the task, data split and evaluation metric explicit.",
+        "challenge": "Explain why a random train/test split may be invalid for predicting future events from time-stamped data.",
+        "complexity": "Model- and training-dependent",
+        "space": "Parameters plus data and optimizer state",
+        "properties": "Evaluate generalization outside training data",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Deep Learning and Neural Networks",
+        "goal": "Understand layered differentiable models and representation learning.",
+        "theory": "A neural network composes parameterized transformations and nonlinear activations. Training commonly minimizes a loss using gradients and an optimizer. Deep learning refers to networks with multiple representation layers and often requires substantial data and computation.",
+        "definition": "A neural network is a function formed by composing learnable layers; training adjusts parameters to reduce a specified objective.",
+        "steps": [
+          "Encode input as tensors.",
+          "Compute a forward pass and prediction.",
+          "Measure loss against a target.",
+          "Backpropagate gradients and update parameters.",
+          "Repeat and validate on held-out data."
+        ],
+        "example": "For image classification, early layers may respond to local patterns and later layers to combinations; these are learned representations, not guaranteed human concepts.",
+        "advanced": "Optimization can be non-convex; architecture, initialization, normalization and data scale affect training. Feature attribution does not automatically establish causal explanation.",
+        "pitfalls": "A deeper network is not automatically better. Training loss, validation loss, calibration and compute costs all matter.",
+        "takeaway": "A neural network learns parameterized representations by optimizing a loss, with generalization checked separately.",
+        "challenge": "Sketch the forward and backward passes for one neuron and explain the role of the learning rate.",
+        "complexity": "Per pass scales with parameter count and batch size",
+        "space": "Parameters plus stored activations for training",
+        "properties": "Requires careful validation and resource planning",
+        "lab": "neuralnet"
+      },
+      {
+        "title": "Natural Language Processing",
+        "goal": "Describe how systems represent, process and generate human language.",
+        "theory": "NLP covers tasks such as tokenization, classification, translation, information extraction and generation. Language is ambiguous and context-dependent; systems may use rules, statistical models or neural language models.",
+        "definition": "An NLP system maps language inputs to structured outputs, decisions or generated text for a specified task.",
+        "steps": [
+          "Define the language task and output.",
+          "Normalize or tokenize input as appropriate.",
+          "Apply a rule-based or learned model.",
+          "Evaluate meaning, error types, bias and robustness in context."
+        ],
+        "example": "Sentiment classification predicts a label for a review, but sarcasm, negation and domain-specific meanings can change the interpretation.",
+        "advanced": "Tokenization choices and training corpora shape model behavior. Fluent generation is not evidence that a statement is factual or grounded.",
+        "pitfalls": "Do not equate grammatical text with truth, understanding or consent. Protect private text and test dialect and language coverage.",
+        "takeaway": "Evaluate NLP outputs for task correctness, context and affected language communities.",
+        "challenge": "Create test cases showing how negation can fool a simple sentiment classifier.",
+        "complexity": "Depends on sequence length, vocabulary and model",
+        "space": "Model parameters and intermediate sequence activations",
+        "properties": "Language is ambiguous and context-sensitive",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Computer Vision",
+        "goal": "Understand systems that infer useful information from images or video.",
+        "theory": "Computer vision tasks include classification, detection, segmentation, tracking and geometric estimation. Images are sampled measurements; changes in lighting, viewpoint, occlusion or camera can affect predictions.",
+        "definition": "A vision model maps image or video measurements to labels, locations, masks, estimates or actions.",
+        "steps": [
+          "Acquire images with valid consent and provenance.",
+          "Preprocess and define annotation targets.",
+          "Train or apply a vision method.",
+          "Evaluate localization and errors across relevant conditions."
+        ],
+        "example": "An object detector returns class labels and bounding boxes, not a complete understanding of a scene.",
+        "advanced": "A benchmark distribution may not represent deployment cameras or populations. Calibration and domain adaptation do not remove the need for safety testing.",
+        "pitfalls": "A correct label can still have a dangerously wrong location. Avoid deploying face or biometric systems without strong legal and ethical justification.",
+        "takeaway": "Test the full sensing pipeline under realistic conditions, not just curated images.",
+        "challenge": "List conditions that could cause a road-sign detector to fail and propose a test for each.",
+        "complexity": "Depends on image dimensions and model architecture",
+        "space": "Model and feature-map memory",
+        "properties": "Input conditions affect reliability",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Expert Systems",
+        "goal": "Explain knowledge-based systems that apply domain rules to reach recommendations.",
+        "theory": "An expert system commonly includes a knowledge base and inference engine, sometimes with an explanation facility and user interface. It can make narrow expertise explicit but depends on the completeness and maintenance of encoded knowledge.",
+        "definition": "An expert system applies domain knowledge and inference rules to a case to produce a conclusion or recommendation.",
+        "steps": [
+          "Represent domain facts and rules.",
+          "Collect case facts.",
+          "Fire applicable rules or search for support.",
+          "Return a conclusion with its reasoning and uncertainty."
+        ],
+        "example": "A troubleshooting system maps symptoms to diagnostic checks; it should indicate when evidence is insufficient rather than inventing certainty.",
+        "advanced": "Knowledge acquisition and rule conflicts are major engineering challenges. Hybrid systems can combine rules with learned perception while preserving a reviewable decision layer.",
+        "pitfalls": "A rule base can become stale or inconsistent. The system is not a human expert and must provide escalation for out-of-scope cases.",
+        "takeaway": "Explicit knowledge supports auditability only when it is correct, maintained and scoped.",
+        "challenge": "Design a rule and a safe fallback for a help-desk expert system when no diagnosis matches.",
+        "complexity": "Depends on rule indexing and inference strategy",
+        "space": "O(number of stored facts and rules)",
+        "properties": "Knowledge maintenance is essential",
+        "lab": "logic"
+      },
+      {
+        "title": "Fuzzy Logic",
+        "goal": "Distinguish graded membership from probability and binary truth.",
+        "theory": "Fuzzy logic represents degree of membership in a fuzzy set, commonly from 0 to 1. A fuzzy controller fuzzifies inputs, evaluates rules, aggregates outputs and defuzzifies a crisp action. Membership degree is not automatically a probability.",
+        "definition": "A fuzzy set assigns each element a membership grade μ(x) in [0,1] describing degree of compatibility with a linguistic category.",
+        "steps": [
+          "Define input variables and membership functions.",
+          "Map measurements to membership grades.",
+          "Evaluate fuzzy IF-THEN rules.",
+          "Aggregate rule outputs and defuzzify if required."
+        ],
+        "example": "A temperature of 28°C might belong partly to 'warm' and partly to 'hot'; these grades express a designed category boundary, not uncertainty that the thermometer is correct.",
+        "advanced": "Membership functions and operators encode design choices; sensitivity analysis is needed to determine whether small input changes cause unstable outputs.",
+        "pitfalls": "Do not confuse fuzzy membership with statistical probability. A fuzzy rule system does not learn good rules unless a separate learning method is added.",
+        "takeaway": "Fuzzy logic models gradual categories through explicit membership functions and rules.",
+        "challenge": "Sketch overlapping warm/hot membership functions and explain what their overlap means.",
+        "complexity": "Rule evaluation roughly O(number of rules)",
+        "space": "Membership functions and rule base",
+        "properties": "Membership degree is not probability",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Evolutionary Algorithms",
+        "goal": "Model search using populations, fitness, selection and variation.",
+        "theory": "Evolutionary algorithms maintain candidate solutions and iteratively select, recombine and mutate candidates using a fitness function. They can explore difficult search spaces but do not guarantee a global optimum in finite time.",
+        "definition": "An evolutionary algorithm is a population-based stochastic optimization method using selection and variation operators to improve candidate fitness.",
+        "steps": [
+          "Encode candidate solutions and initialize a population.",
+          "Evaluate fitness.",
+          "Select parents and apply crossover/mutation.",
+          "Form the next population and stop by a stated criterion."
+        ],
+        "example": "A schedule can be encoded as an ordered assignment; fitness penalizes room conflicts and unmet constraints. Encoding and penalty weights determine what solutions are reachable.",
+        "advanced": "Selection pressure, diversity and constraint handling trade off exploitation and exploration. Stochastic results should be compared over repeated seeds.",
+        "pitfalls": "A high fitness score may exploit a flawed objective. Do not claim optimality from one run or ignore hard constraints.",
+        "takeaway": "The encoding and fitness function are as important as the evolutionary operators.",
+        "challenge": "Propose an encoding, fitness function and hard-constraint strategy for a small exam timetable.",
+        "complexity": "O(g × p × cost(fitness)) for g generations and population p",
+        "space": "O(p × candidate size)",
+        "properties": "Stochastic; verify constraints and repeat runs",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Reinforcement Learning",
+        "goal": "Explain learning from action consequences and reward in sequential environments.",
+        "theory": "A reinforcement-learning agent interacts with an environment through states, actions, rewards and transitions. A policy chooses actions to maximize expected cumulative return; rewards are proxies and exploration can be costly.",
+        "definition": "An RL problem is often modeled as an MDP with states S, actions A, transition probabilities, reward function and discount factor γ.",
+        "steps": [
+          "Observe a state and choose an action under a policy.",
+          "Receive reward and next state.",
+          "Update a value estimate or policy.",
+          "Repeat, balancing exploration with safe evaluation."
+        ],
+        "example": "A grid agent may receive a goal reward and step penalty. If the reward omits collision cost, the learned route can be unsafe despite high return.",
+        "advanced": "Off-policy evaluation, sample efficiency, reward misspecification and sim-to-real transfer are central challenges; online exploration requires risk controls.",
+        "pitfalls": "Reward is not the real-world objective by default. A policy trained in simulation can fail under different dynamics.",
+        "takeaway": "Specify reward, horizon, constraints and deployment evaluation before interpreting learned behavior.",
+        "challenge": "Give an example of reward hacking in a grid-world and amend the objective or constraints.",
+        "complexity": "Training cost depends on states, actions and environment samples",
+        "space": "Value/policy representation and replay data",
+        "properties": "Sequential, feedback-driven learning",
+        "lab": "agent"
+      },
+      {
+        "title": "Planning and Scheduling",
+        "goal": "Represent actions, preconditions and goals to find a feasible sequence.",
+        "theory": "Planning searches for actions whose preconditions hold and whose effects move a state toward a goal. Scheduling assigns tasks to time/resources under precedence and capacity constraints; optimization may seek a low-cost feasible schedule.",
+        "definition": "A plan is an ordered or partially ordered set of actions that transforms an initial state into a state satisfying a goal.",
+        "steps": [
+          "Define initial state, goal and legal actions.",
+          "Represent action preconditions and effects.",
+          "Search or optimize over candidate plans.",
+          "Verify feasibility and evaluate cost under constraints."
+        ],
+        "example": "To prepare a meal, an action 'bake' requires an assembled dish and a free oven; scheduling also respects oven capacity and preparation times.",
+        "advanced": "State-space search grows rapidly; heuristics guide exploration but can sacrifice optimality unless their properties are established.",
+        "pitfalls": "A plan can be logically valid yet infeasible due to time, resources, uncertainty or changing conditions.",
+        "takeaway": "Keep feasibility constraints distinct from preferences being optimized.",
+        "challenge": "Model two tasks with a precedence constraint and one shared machine; identify a feasible schedule.",
+        "complexity": "Planning can be exponential in state/action space",
+        "space": "Search frontier and explored-state storage",
+        "properties": "Check both feasibility and objective value",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Human-AI Collaboration",
+        "goal": "Design workflows where people can understand, challenge and improve automated assistance.",
+        "theory": "Human-AI collaboration allocates tasks between people and systems. Effective design communicates uncertainty, supports correction, avoids automation bias and assigns responsibility for consequential decisions.",
+        "definition": "A human-AI workflow is a socio-technical process specifying what the system recommends, what a person decides, and how disagreement and accountability are handled.",
+        "steps": [
+          "Identify user roles and decision stakes.",
+          "Choose which tasks are automated or assisted.",
+          "Expose evidence, uncertainty and limitations.",
+          "Provide override, appeal, training and monitoring."
+        ],
+        "example": "A teacher may use an AI-generated draft as optional feedback, verify claims and adapt it to a learner; the system should not silently determine a student's future.",
+        "advanced": "Human review is not a safeguard if reviewers lack time, authority, expertise or access to the underlying evidence.",
+        "pitfalls": "Do not insert a nominal human approver into a workflow that pressures them to rubber-stamp outputs.",
+        "takeaway": "Meaningful oversight requires capability, context, authority and a route to contest decisions.",
+        "challenge": "Redesign a loan-review workflow so an affected person can challenge incorrect data and receive a reasoned response.",
+        "complexity": "Not applicable; workflow design",
+        "space": "Not applicable",
+        "properties": "Oversight must be operational, not cosmetic",
+        "lab": "pipeline"
+      }
+    ]
+  },
+  {
+    "title": "Module 4 · Basics of Machine Learning",
+    "subtitle": "Data, models, learning types, evaluation and a responsible ML workflow",
+    "topics": [
+      {
+        "title": "Artificial Intelligence vs Machine Learning",
+        "goal": "Place machine learning within AI and distinguish learned models from hand-coded rules.",
+        "theory": "AI is the broad field of systems performing intelligent tasks. Machine learning is one approach within AI that estimates behavior from data or interaction. Some AI systems use search, logic or rules without learning; ML can be used for tasks outside what people call intelligent.",
+        "definition": "ML is a subset of AI methods that improve task performance through experience represented as data or interaction.",
+        "steps": [
+          "State whether behavior is specified by rules, learned from examples, or hybrid.",
+          "Identify the learned component.",
+          "Separate model training from the overall AI product.",
+          "Evaluate the complete system against its intended task."
+        ],
+        "example": "A route planner using shortest-path search is AI without necessarily being ML; a model predicting travel time from past trips is ML and may be one component of the planner.",
+        "advanced": "The system boundary matters: data collection, user interface, policies and human operations can dominate a model's real-world behavior.",
+        "pitfalls": "AI and ML are not interchangeable terms. A model is not the entire product or its governance process.",
+        "takeaway": "Identify which component learns, from what experience, and how the full system is evaluated.",
+        "challenge": "Classify a rule-driven chatbot, a learned spam detector and a hybrid route planner.",
+        "complexity": "Depends on the selected approach",
+        "space": "Depends on model and system",
+        "properties": "ML is one family of AI approaches"
+      },
+      {
+        "title": "Datasets, Features, Labels and Data Quality",
+        "goal": "Read an ML dataset as examples, input variables, targets and provenance.",
+        "theory": "A dataset contains examples; features are input variables; labels are target values in supervised learning. Data quality includes correctness, coverage, measurement process, consent, representativeness and time relevance.",
+        "definition": "A labeled example is a pair (x,y), where x is a feature representation and y is the target the learner is asked to predict.",
+        "steps": [
+          "Define the unit of observation.",
+          "Document features, label source and missingness.",
+          "Check duplicates, leakage and group/time structure.",
+          "Confirm lawful, appropriate use and representative coverage."
+        ],
+        "example": "For predicting next month's demand, using a feature calculated from next month's sales leaks the answer and invalidates an apparently strong result.",
+        "advanced": "Dataset shift can occur in inputs, labels or the relationship between them; label noise and selection bias can create systematic errors.",
+        "pitfalls": "A large dataset is not automatically representative or ethically sourced. Identifiers and proxies can expose sensitive attributes.",
+        "takeaway": "Understand how each example was produced before trusting a model trained on it.",
+        "challenge": "Find one possible leakage feature for a student outcome prediction task and explain why it leaks.",
+        "complexity": "Data preparation scales with rows × features",
+        "space": "O(rows × features), subject to representation",
+        "properties": "Data provenance and label quality matter"
+      },
+      {
+        "title": "Supervised Learning",
+        "goal": "Learn mappings from labeled examples and distinguish classification from regression.",
+        "theory": "Supervised learning estimates a function from input features to labels. Classification predicts categories; regression predicts numerical values. The loss function formalizes training error but may not match downstream social or business cost.",
+        "definition": "Given training examples {(xᵢ,yᵢ)}, supervised learning fits f so its predictions f(x) perform well on unseen examples under a chosen loss and evaluation protocol.",
+        "steps": [
+          "Define label and prediction unit.",
+          "Split data without leakage.",
+          "Fit preprocessing and model on training data only.",
+          "Tune with validation data and report held-out test metrics."
+        ],
+        "example": "Predicting a house price is regression; deciding whether a transaction is fraud is classification, often with severe class imbalance.",
+        "advanced": "Threshold choice trades precision and recall; probability calibration and decision costs should be evaluated separately from ranking performance.",
+        "pitfalls": "Training and tuning on the test set makes the test score optimistic. Accuracy can mislead on imbalanced classes.",
+        "takeaway": "Match the task, split strategy, metric and threshold to the real decision.",
+        "challenge": "For rare fraud detection, explain why recall, precision and false-alert burden should all be reported.",
+        "complexity": "Model- and sample-dependent",
+        "space": "Model and training-state dependent",
+        "properties": "Classification predicts categories; regression predicts quantities",
+        "lab": "regression"
+      },
+      {
+        "title": "Unsupervised Learning",
+        "goal": "Discover structure in data without target labels and interpret it cautiously.",
+        "theory": "Unsupervised learning includes clustering, dimensionality reduction and density estimation. Outputs describe structure under a chosen representation and objective; clusters are not automatically real-world categories.",
+        "definition": "An unsupervised method analyzes input data without supplied target labels to construct a representation, grouping or density model.",
+        "steps": [
+          "Choose the data representation and distance or objective.",
+          "Scale features appropriately.",
+          "Fit the method and examine sensitivity to settings.",
+          "Validate usefulness with domain knowledge and downstream checks."
+        ],
+        "example": "K-means partitions points by squared distance to centroids; changing feature scale or k can change group assignments substantially.",
+        "advanced": "Cluster stability, evaluation without ground truth and high-dimensional distance behavior are important; descriptive groupings do not establish causal types.",
+        "pitfalls": "Do not infer sensitive identity or natural categories from a clustering plot alone. A visually separated cluster may be an artifact of preprocessing.",
+        "takeaway": "Treat unsupervised outputs as hypotheses about structure, not automatically true labels.",
+        "challenge": "Explain why clustering customer data does not by itself prove there are distinct customer types.",
+        "complexity": "K-means roughly O(n × k × d × iterations)",
+        "space": "O(n × d + k × d)",
+        "properties": "Interpretation needs external validation",
+        "lab": "clustering"
+      },
+      {
+        "title": "ML Model and Prediction Flow",
+        "goal": "Trace data from input through preprocessing and a fitted model to an evaluated prediction.",
+        "theory": "A model is a learned function or parameterized representation. A prediction pipeline may include validation, preprocessing, feature transformation, inference, thresholding and presentation. Training and inference must apply compatible transformations.",
+        "definition": "A fitted model is the result of applying a learning procedure to training data; a prediction is its output for a new input under the defined pipeline.",
+        "steps": [
+          "Validate and transform input.",
+          "Apply preprocessing fitted only on training data.",
+          "Compute model output.",
+          "Calibrate or threshold if required.",
+          "Communicate uncertainty and log appropriate monitoring signals."
+        ],
+        "example": "A classifier may output 0.72 probability for class A; a threshold of 0.5 converts it to a label, but a different cost profile may require another threshold.",
+        "advanced": "Training-serving skew occurs when production preprocessing differs from training. Version the full pipeline and monitor input and outcome drift.",
+        "pitfalls": "A probability is not a guarantee. Never silently interpret missing, malformed or out-of-range input as a normal prediction.",
+        "takeaway": "Version and validate the whole transformation-to-decision pipeline, not only model weights.",
+        "challenge": "Draw a prediction pipeline and mark where a data-quality check and uncertainty display belong.",
+        "complexity": "Inference latency depends on pipeline and model",
+        "space": "Model, preprocessing state and input buffers",
+        "properties": "Training and serving transformations must agree",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Decision Trees",
+        "goal": "Understand recursive feature tests, leaves, impurity and overfitting.",
+        "theory": "A decision tree partitions feature space by tests at internal nodes. Leaves produce a class or value. Training chooses splits to reduce an impurity or loss; depth limits and pruning control complexity.",
+        "definition": "A decision tree is a hierarchical model in which each internal node applies a feature test and each leaf supplies a prediction.",
+        "steps": [
+          "Start with all training examples at the root.",
+          "Evaluate candidate splits using a criterion.",
+          "Choose a split and recurse on child subsets.",
+          "Stop or prune to limit complexity; evaluate on held-out data."
+        ],
+        "example": "A small tree might test 'temperature > 25?' then 'rain forecast?' to select a picnic recommendation; the rules are readable but can change sharply near thresholds.",
+        "advanced": "Information gain uses entropy reduction; Gini impurity is another split criterion. Small data changes can produce different trees, and ensembles trade interpretability for performance.",
+        "pitfalls": "A deep tree can memorize training data. A human-readable path is not proof that the model is fair or causally valid.",
+        "takeaway": "Tree depth controls a bias-variance trade-off; test stability and generalization.",
+        "challenge": "For a binary target with balanced classes at a node, explain why a useful split should reduce child impurity.",
+        "complexity": "Training varies; prediction O(tree depth)",
+        "space": "O(number of tree nodes)",
+        "properties": "Readable rules; potentially unstable without controls",
+        "lab": "tree"
+      },
+      {
+        "title": "ML Pipeline and Data Splitting",
+        "goal": "Build a reproducible path from problem definition to honest evaluation.",
+        "theory": "A robust ML pipeline specifies collection, cleaning, splitting, preprocessing, model fitting, tuning, evaluation, deployment and monitoring. Train, validation and test roles must remain separate; split by time or entity when the task requires it.",
+        "definition": "A pipeline is an ordered, reproducible sequence of transformations and model steps fitted and evaluated under a defined data protocol.",
+        "steps": [
+          "Define task, baseline and data governance.",
+          "Create leakage-safe train/validation/test splits.",
+          "Fit preprocessing and models using training data.",
+          "Tune on validation data; evaluate the final choice once on test data.",
+          "Document, deploy cautiously and monitor."
+        ],
+        "example": "When multiple records belong to one patient, split by patient rather than row so nearly identical records cannot appear in both training and test sets.",
+        "advanced": "Nested cross-validation can estimate model-selection performance when data are limited; temporal and group splits better reflect many deployments.",
+        "pitfalls": "Preprocessing before splitting can leak information. Repeatedly checking the test set turns it into a tuning set.",
+        "takeaway": "Evaluation design is part of the algorithmic solution, not an afterthought.",
+        "challenge": "Choose a valid split for predicting future equipment failures when machines have repeated records.",
+        "complexity": "Depends on preprocessing, model and validation strategy",
+        "space": "Data copies, features and model state",
+        "properties": "Reproducibility requires versioned data and code",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Generalization, Metrics and Model Failure",
+        "goal": "Interpret performance beyond training accuracy and identify when a model should not be trusted.",
+        "theory": "Generalization is performance on unseen examples from a relevant distribution. Overfitting occurs when a model captures training-specific patterns that do not transfer. Metrics summarize selected outcomes and should be chosen for the consequences of errors.",
+        "definition": "Generalization performance is expected predictive performance on appropriately sampled future or held-out cases under stated assumptions.",
+        "steps": [
+          "Compare training and validation performance.",
+          "Select task-appropriate metrics and thresholds.",
+          "Break down errors by time, subgroup and operating condition.",
+          "Set abstention or escalation behavior for unsupported cases."
+        ],
+        "example": "A model with 99% accuracy on a dataset where 99% of cases are negative may simply predict negative every time and miss every positive case.",
+        "advanced": "Distribution shift, calibration, uncertainty and subgroup sample size all affect whether aggregate test metrics transfer to deployment.",
+        "pitfalls": "Do not promise performance under conditions absent from evaluation. Small subgroup counts make apparent parity or disparity uncertain.",
+        "takeaway": "A model is useful only within a validated operating envelope with an explicit failure response.",
+        "challenge": "Construct an imbalanced confusion matrix where accuracy is high but the model is operationally useless.",
+        "complexity": "Evaluation cost depends on data and metrics",
+        "space": "Usually O(number of evaluated examples)",
+        "properties": "Metrics are summaries, not guarantees"
+      }
+    ]
+  },
+  {
+    "title": "Module 5 · Applications, Ethics and the Future",
+    "subtitle": "Deploy systems responsibly across sectors and understand the human consequences",
+    "topics": [
+      {
+        "title": "AI in Robotics and Automation",
+        "goal": "Connect perception, planning and control in systems that act in the physical world.",
+        "theory": "Robotics combines sensing, state estimation, planning, control and actuation. Automation may range from fixed rule-based machinery to adaptive AI-assisted systems. Physical actions create safety, latency and recovery constraints.",
+        "definition": "A robot is a physical system that senses and acts in an environment; an AI component may support perception, planning or control but is not the whole safety system.",
+        "steps": [
+          "Sense the environment and estimate state.",
+          "Plan an action subject to constraints.",
+          "Check safety conditions before execution.",
+          "Act, observe results and recover safely from unexpected events."
+        ],
+        "example": "A warehouse robot routes around people, but safe operation also requires physical barriers, emergency stops and tested behavior under sensor failure.",
+        "advanced": "Closed-loop control uses feedback; open-loop plans can become invalid when the environment changes. Safety assurance must cover hardware, software and human interaction.",
+        "pitfalls": "Simulation performance does not guarantee safe real-world behavior. Never treat a probabilistic perception output as a safety interlock by itself.",
+        "takeaway": "Physical AI requires fail-safe design, human-aware testing and controlled deployment.",
+        "challenge": "Identify a safe-stop condition and a recovery action for a robot whose localization becomes uncertain.",
+        "complexity": "Real-time perception and planning are system-dependent",
+        "space": "Sensor history, map and model state",
+        "properties": "Latency and physical safety constraints"
+      },
+      {
+        "title": "AI-Enabled Smart Applications and Industry 4.0",
+        "goal": "Understand connected systems that combine sensors, software, automation and decision support.",
+        "theory": "Smart applications may combine embedded devices, sensors, cloud or edge computing, analytics and AI. Industry 4.0 connects machines and processes; reliability depends on cybersecurity, interoperability and graceful operation when connectivity fails.",
+        "definition": "An AI-enabled smart system uses data-driven or rule-based components within a connected application to support or automate a defined function.",
+        "steps": [
+          "Identify data sources and device boundaries.",
+          "Choose edge or cloud processing based on latency and privacy.",
+          "Integrate outputs with existing operations.",
+          "Secure, monitor and provide manual fallback."
+        ],
+        "example": "Predictive maintenance estimates equipment risk from sensor trends, but a technician still needs actionable evidence and a safe maintenance procedure.",
+        "advanced": "The attack surface includes sensors, update channels, model endpoints and supply chains. Distribution shift may follow equipment replacement or seasonal changes.",
+        "pitfalls": "Connectivity does not make a system intelligent or resilient. Avoid collecting more data than the task needs.",
+        "takeaway": "Treat AI as one component in a secure, maintainable operational system.",
+        "challenge": "Design an offline-safe fallback for a factory quality-inspection service that depends on a remote model.",
+        "complexity": "End-to-end latency and throughput are system-level",
+        "space": "Edge/cloud resources and retained telemetry",
+        "properties": "Security, interoperability and fallback required"
+      },
+      {
+        "title": "AI Across Healthcare, Agriculture, Transport and Education",
+        "goal": "Compare sector-specific benefits, evidence requirements and harms.",
+        "theory": "AI can assist image review, crop monitoring, traffic forecasting, tutoring and other tasks. Data, error costs, regulation, access and human workflows differ by sector; a model validated in one setting may not transfer to another.",
+        "definition": "A sector application is a defined AI-supported task embedded in a domain workflow and governed by that domain's evidence, safety and rights requirements.",
+        "steps": [
+          "Specify users, affected people and decision stakes.",
+          "Check data provenance and representativeness.",
+          "Validate against domain-specific standards.",
+          "Pilot with qualified oversight and monitor real outcomes."
+        ],
+        "example": "An educational recommender can suggest practice topics, but should not label a learner's fixed ability or deny access based on uncertain predictions.",
+        "advanced": "External validity, subgroup performance and feedback loops are central. A deployed decision can change the data later used to retrain the system.",
+        "pitfalls": "Do not infer clinical, agronomic or educational effectiveness from a general benchmark alone. Domain experts and affected users must be involved.",
+        "takeaway": "Evidence must match the sector, population, decision and deployment setting.",
+        "challenge": "Choose one sector and define a low-risk pilot, success metric and stop condition.",
+        "complexity": "Application-dependent",
+        "space": "Application-dependent",
+        "properties": "Domain validation and oversight are essential"
+      },
+      {
+        "title": "Bias, Fairness and Inclusion",
+        "goal": "Identify how unequal data, objectives and deployment conditions create unfair outcomes.",
+        "theory": "Bias can enter through sampling, labels, measurement, historical decisions, feature choice, objectives and deployment. Fairness has multiple mathematical definitions that can conflict; selecting one requires context, legal review and participation by affected groups.",
+        "definition": "A fairness assessment examines whether a system's errors, benefits and burdens are acceptable across relevant people and groups under a stated normative and legal framework.",
+        "steps": [
+          "Map affected groups and decision pathways.",
+          "Audit data collection, labels and proxies.",
+          "Measure errors and access across relevant subgroups.",
+          "Consult affected people, mitigate harms and monitor after deployment."
+        ],
+        "example": "A screening model trained on prior service use may learn access patterns rather than health need if some groups historically had less access to care.",
+        "advanced": "Calibration, equalized error rates and predictive parity cannot generally all be satisfied when base rates differ. Fairness cannot be reduced to choosing a metric without context.",
+        "pitfalls": "Removing a protected column does not remove proxy information. Aggregate parity can conceal intersectional harms or poor data quality.",
+        "takeaway": "Fairness is a lifecycle and governance question, not a one-time model setting.",
+        "challenge": "Explain why equal overall accuracy can hide unequal false-negative rates between two groups.",
+        "complexity": "Audit cost depends on groups, metrics and data quality",
+        "space": "Subgroup statistics and audit records",
+        "properties": "Fairness definitions can conflict"
+      },
+      {
+        "title": "Privacy, Security and Data Protection",
+        "goal": "Minimize data exposure and protect people throughout an AI system's lifecycle.",
+        "theory": "AI privacy risks include unnecessary collection, re-identification, memorization, inference of sensitive attributes and secondary use. Security risks include data poisoning, prompt or model abuse, model theft and compromised dependencies.",
+        "definition": "Privacy protection limits inappropriate collection, use, disclosure and retention of personal information; security protects system and data confidentiality, integrity and availability.",
+        "steps": [
+          "Specify purpose, lawful basis and minimum needed data.",
+          "Limit access, retention and sharing.",
+          "Threat-model collection, training and inference.",
+          "Test controls, document incidents and provide rights and remedies."
+        ],
+        "example": "Removing names may not anonymize a dataset if combinations of location and dates can re-identify individuals.",
+        "advanced": "Differential privacy provides a formal bound on an individual contribution under defined assumptions, but privacy budgets and utility trade-offs must be managed.",
+        "pitfalls": "Encryption alone does not make data use appropriate. A privacy-preserving model can still produce discriminatory decisions.",
+        "takeaway": "Collect less, restrict use, secure the full pipeline and explain how people can exercise their rights.",
+        "challenge": "Threat-model a student-support chatbot and list one data minimization and one access-control safeguard.",
+        "complexity": "System- and threat-model-dependent",
+        "space": "Data retention should be purpose-limited",
+        "properties": "Privacy and security are distinct requirements"
+      },
+      {
+        "title": "Transparency, Explainability and Accountability",
+        "goal": "Make system decisions understandable, contestable and assigned to responsible people.",
+        "theory": "Transparency communicates what a system does, its intended use, limits, data and oversight. Explainability methods provide selected accounts of model behavior; no explanation method proves that a model is correct or causal. Accountability assigns responsibility and remedies.",
+        "definition": "An explanation is information intended to help a specified audience understand a model output or system behavior for a defined purpose.",
+        "steps": [
+          "Identify who needs an explanation and why.",
+          "Disclose model scope, evidence and uncertainty.",
+          "Provide case-specific reasons where appropriate.",
+          "Enable review, correction, appeal and documented ownership."
+        ],
+        "example": "A feature-attribution chart may show which inputs influenced one prediction, but it does not show that changing a feature would causally change the outcome.",
+        "advanced": "Explanations can be unstable or misleading. Evaluate fidelity, usefulness and limits with users; provide procedural recourse even when internal models are complex.",
+        "pitfalls": "A polished explanation is not proof of fairness, correctness or accountability. Do not expose sensitive details that create security or privacy risk.",
+        "takeaway": "Explainability is audience- and purpose-specific; accountability requires a person or institution able to act.",
+        "challenge": "Write a short notice for an automated application rejection that gives a useful appeal route without overstating model certainty.",
+        "complexity": "Depends on model and explanation method",
+        "space": "May require audit logs and explanation records",
+        "properties": "Explanation is not causal proof"
+      },
+      {
+        "title": "Safety, Robustness and Responsible Deployment",
+        "goal": "Plan safeguards for failures before and after a system goes live.",
+        "theory": "Responsible deployment assesses foreseeable misuse, distribution shift, harmful outputs, security, reliability and human factors. Controls can include staged pilots, access limits, monitoring, fallback, incident response and withdrawal criteria.",
+        "definition": "A deployment safety case links system claims to evidence, assumptions, controls and residual risks for a specific use context.",
+        "steps": [
+          "Define intended and prohibited uses.",
+          "Test representative, edge and adversarial cases.",
+          "Set human review, fallback and escalation paths.",
+          "Monitor incidents and drift; stop or roll back when limits are exceeded."
+        ],
+        "example": "A study assistant can cite source material and say when uncertain; a teacher can review high-impact content and report errors for correction.",
+        "advanced": "Robustness is threat- and distribution-specific. Red-team tests and monitoring complement, but cannot replace, governance and user recourse.",
+        "pitfalls": "A disclaimer does not neutralize a known hazard. Do not deploy beyond validated scope merely because a pilot performed well.",
+        "takeaway": "Deployment is an ongoing responsibility with measurable limits and a credible stop mechanism.",
+        "challenge": "Define one operational metric and a stop threshold for a student-facing AI tutor.",
+        "complexity": "Ongoing evaluation and operations",
+        "space": "Monitoring and audit infrastructure",
+        "properties": "Use scoped release, monitoring and rollback"
+      },
+      {
+        "title": "Careers, Skills and the Future of AI",
+        "goal": "Plan a grounded learning path across technical, domain and governance roles.",
+        "theory": "AI work spans software engineering, data engineering, research, product design, domain expertise, evaluation, security, policy and governance. Strong foundations in mathematics, programming, communication and responsible practice transfer across changing tools.",
+        "definition": "An AI career path combines technical competence with domain understanding, evidence-based evaluation and responsibility for real-world consequences.",
+        "steps": [
+          "Build programming, data and mathematical foundations.",
+          "Study algorithms, statistics and one domain deeply.",
+          "Create reproducible projects with documented limits.",
+          "Practice collaboration, communication, safety and continuous learning."
+        ],
+        "example": "A strong portfolio project explains the problem, data provenance, baseline, evaluation, failure cases and ethical choices—not only a high score.",
+        "advanced": "Tool capabilities and labor demand change; durable expertise includes framing problems, auditing evidence, designing reliable systems and understanding people affected.",
+        "pitfalls": "Do not assume one certificate or framework guarantees a role. Avoid publishing personal or licensed data in portfolio projects.",
+        "takeaway": "Build durable fundamentals and demonstrate your reasoning, evaluation and responsible engineering.",
+        "challenge": "Choose one AI role and draft a six-week project plan with a measurable outcome and an ethics check.",
+        "complexity": "Not applicable",
+        "space": "Not applicable",
+        "properties": "Foundations outlast individual tools"
+      }
+    ]
+  },
+  {
+    "title": "Module 6 · Statistical Machine Learning: Geometry, Models and Generalization",
+    "subtitle": "Mathematical foundations, classical learners, optimization and evidence beyond training fit",
+    "topics": [
+      {
+        "title": "Learning Problems, Features and Hypothesis Spaces",
+        "goal": "Translate a prediction task into data, a model family, an objective and a testable generalization claim.",
+        "theory": "A supervised dataset contains input-target pairs. A feature map represents each input numerically, a hypothesis family provides candidate predictors, and a loss measures mismatch. Training selects parameters from observed data; validation and test evidence ask whether the choice transfers to unseen examples.",
+        "definition": "Given D={(x_i,y_i)} and a hypothesis class H, empirical risk minimization selects h in H minimizing the average training loss, while generalization concerns expected loss on the target population.",
+        "steps": [
+          "Specify the prediction target and population.",
+          "Choose a feature representation and baseline.",
+          "Define loss, hypothesis class and constraints.",
+          "Separate training, validation and test decisions."
+        ],
+        "example": "For house-price regression, encode area and location as features, predict a real-valued price, fit on training homes, select regularization on validation data, and report error on an untouched test set.",
+        "advanced": "The empirical objective is only a proxy for population risk. Data leakage, distribution shift and adaptive reuse of test data can invalidate an apparently strong score.",
+        "pitfalls": "Do not treat training accuracy as generalization, mix preprocessing across splits, or choose a metric after inspecting the test results.",
+        "takeaway": "State the data-generating setting and evaluation protocol before interpreting a model score.",
+        "challenge": "Design a leakage-safe evaluation for predicting next-month demand when observations are time ordered.",
+        "complexity": "Depends on the learner; report training and inference separately",
+        "space": "Depends on stored examples, features and model parameters",
+        "properties": "Train/validation/test roles must remain distinct",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Nearest Neighbours, Metrics and Feature Scaling",
+        "goal": "Understand why a nearest-neighbour prediction depends on representation, distance and neighborhood size.",
+        "theory": "A k-nearest-neighbour classifier predicts from the labels of the closest training points. Its geometry is defined by the distance function and feature scaling; a numerically large but unimportant feature can otherwise dominate.",
+        "definition": "For a query x, let N_k(x) be the k training inputs with smallest distance d(x,x_i). Classification uses a vote over their labels; regression aggregates their targets.",
+        "steps": [
+          "Represent examples in a common feature space.",
+          "Scale features using training statistics only.",
+          "Find the k closest training points.",
+          "Aggregate labels and inspect ties and sensitivity to k."
+        ],
+        "example": "With one feature measured in millimeters and another in years, raw Euclidean distance can be controlled almost entirely by millimeters; standardization changes the geometry and therefore the neighbors.",
+        "advanced": "As dimension grows, distance concentration can weaken the meaning of nearest. Index structures help in some regimes, but exact search may still require examining all N points.",
+        "pitfalls": "Do not assume Euclidean distance is meaningful for every feature type or tune scaling and k on the test set.",
+        "takeaway": "A distance-based model is only as meaningful as its metric and representation.",
+        "challenge": "Give a dataset where changing one feature's units changes the predicted class, then propose a principled fix.",
+        "complexity": "Naive query: O(Nd) distance work; voting O(k)",
+        "space": "O(Nd) to store training vectors",
+        "properties": "Non-parametric; inference cost grows with stored data",
+        "lab": "geometry"
+      },
+      {
+        "title": "Linear Regression, Least Squares and Gaussian Noise",
+        "goal": "Connect geometric line fitting, squared-error optimization and a probabilistic noise model.",
+        "theory": "A linear predictor is w^T x + b. Least squares chooses parameters to minimize squared residuals. If residuals are modeled as independent zero-mean Gaussians with fixed variance, maximizing likelihood gives the same minimizer.",
+        "definition": "For design matrix X and target vector y, ordinary least squares minimizes ||Xw-y||_2^2; when X^T X is invertible, a stationary solution is w=(X^T X)^-1 X^T y.",
+        "steps": [
+          "Build a feature matrix and include an intercept.",
+          "Compute predictions and residuals.",
+          "Minimize mean squared error or solve the normal equations.",
+          "Check rank, residual structure and held-out error."
+        ],
+        "example": "For points near y=2x+1, fit slope and intercept by minimizing the sum of squared vertical residuals; outliers have quadratic influence.",
+        "advanced": "When columns are dependent or ill-conditioned, the inverse formula is unsafe; use QR/SVD or regularization. The Gaussian likelihood interpretation depends on its noise assumptions.",
+        "pitfalls": "Do not invert X^T X blindly, confuse correlation with causation, or interpret the fitted line outside the observed domain without justification.",
+        "takeaway": "Least squares is both a geometric projection and, under assumptions, a maximum-likelihood estimate.",
+        "challenge": "Explain why two duplicate feature columns can make the coefficients non-unique even when predictions are stable.",
+        "complexity": "Dense direct solve is typically cubic in feature count after forming the system",
+        "space": "O(Nd) for dense data, plus solver workspace",
+        "properties": "Squared loss is convex; solution uniqueness depends on rank",
+        "lab": "regression"
+      },
+      {
+        "title": "Logistic Regression and Decision Boundaries",
+        "goal": "Interpret a linear classifier's score as a probability model and distinguish score, probability and decision.",
+        "theory": "Logistic regression applies the sigmoid to a linear score. The result estimates a class probability under the model; a threshold converts it to a decision. Changing the threshold trades false positives against false negatives.",
+        "definition": "For binary label y in {0,1}, p(y=1|x)=σ(w^T x+b), where σ(z)=1/(1+e^-z); parameters are commonly fit by minimizing negative log-likelihood.",
+        "steps": [
+          "Compute the affine score w^T x+b.",
+          "Map the score through the sigmoid.",
+          "Evaluate binary cross-entropy on training examples.",
+          "Choose a decision threshold using validation costs."
+        ],
+        "example": "A score of zero maps to probability 0.5; a threshold of 0.8 produces fewer positive alerts than a threshold of 0.3, usually changing recall and precision.",
+        "advanced": "The linear decision boundary is a hyperplane in feature space. Probability calibration is a separate empirical property and is not guaranteed merely by using a sigmoid.",
+        "pitfalls": "Do not call the raw score a probability, assume 0.5 is always the right threshold, or infer causality from learned weights.",
+        "takeaway": "Probability estimation and action selection are related but distinct decisions.",
+        "challenge": "For a screening task with costly false negatives, justify a threshold-selection rule without touching test labels.",
+        "complexity": "Training per full-batch iteration: O(Nd)",
+        "space": "O(d) parameters, plus data and optimizer state",
+        "properties": "Convex negative log-likelihood for the standard linear model",
+        "lab": "geometry"
+      },
+      {
+        "title": "Support Vector Machines, Margins and Kernels",
+        "goal": "Explain maximum-margin classification, soft violations, support vectors and the kernel viewpoint.",
+        "theory": "A separating hyperplane can have many valid parameter choices. A maximum-margin objective prefers a boundary with a larger geometric gap. Soft-margin penalties permit violations; kernels replace explicit feature vectors with inner products in a transformed space.",
+        "definition": "A hard-margin linear SVM minimizes one-half ||w||^2 subject to y_i(w^T x_i+b)≥1. A soft-margin variant introduces nonnegative slack variables and a penalty controlling their total cost.",
+        "steps": [
+          "Plot labeled examples and candidate separators.",
+          "Measure the margin in normalized geometric distance.",
+          "Allow slack for overlap and tune its penalty on validation data.",
+          "Use support vectors and, when appropriate, a kernelized inner product."
+        ],
+        "example": "Among two lines that separate the same training points, the one farthest from the nearest examples is less sensitive to small perturbations near the boundary.",
+        "advanced": "The dual depends on pairwise inner products; a kernel can compute those implicitly. Kernel choice and regularization control capacity and do not remove the need for validation.",
+        "pitfalls": "Do not confuse functional margin with geometric margin, claim soft margins guarantee zero errors, or assume a nonlinear kernel always improves generalization.",
+        "takeaway": "SVMs turn a geometric robustness intuition into a constrained optimization problem.",
+        "challenge": "Sketch overlapping classes and predict how increasing the soft-margin penalty changes the fit and the risk of overfitting.",
+        "complexity": "Solver-dependent; kernel methods can scale poorly with the number of examples",
+        "space": "Linear model O(d); kernel storage may approach O(N^2)",
+        "properties": "Convex training objective for standard SVM formulations",
+        "lab": "geometry"
+      },
+      {
+        "title": "Gradient Descent, Stochastic Updates and Learning Rates",
+        "goal": "Trace how iterative optimization changes parameters and why step size and objective geometry matter.",
+        "theory": "Gradient descent repeatedly moves parameters opposite the objective gradient. Full-batch updates use all examples; stochastic and mini-batch updates estimate the direction from subsets, trading gradient noise against computation per update.",
+        "definition": "For differentiable objective J, gradient descent updates w_(t+1)=w_t-η∇J(w_t), where η is the learning rate.",
+        "steps": [
+          "Initialize parameters and state the objective.",
+          "Compute the gradient at the current parameters.",
+          "Apply a learning-rate-scaled update.",
+          "Track objective and validation metrics; stop using a stated rule."
+        ],
+        "example": "For J(w)=(w-3)^2, the gradient is 2(w-3); a step size that is too large can overshoot repeatedly, while a smaller one approaches the minimum.",
+        "advanced": "Convergence conditions depend on smoothness, convexity and step schedule. Non-convex neural-network training generally does not provide a guarantee of reaching a global optimum.",
+        "pitfalls": "Do not compare losses on different scales, forget feature normalization effects, or tune hyperparameters using the held-out test set.",
+        "takeaway": "Optimization is an algorithm with assumptions and diagnostics, not a magic model-training button.",
+        "challenge": "For a one-dimensional quadratic, derive the range of constant learning rates that converge.",
+        "complexity": "Per full-batch step O(Nd); mini-batch cost scales with batch size",
+        "space": "O(d) parameters plus optimizer state",
+        "properties": "Step-size schedule and objective curvature affect stability",
+        "lab": "regression"
+      },
+      {
+        "title": "Backpropagation and Computational Graphs",
+        "goal": "Trace how the chain rule computes parameter gradients through a layered model.",
+        "theory": "Backpropagation evaluates a forward computational graph, measures an output loss, then propagates local derivatives backward. Each parameter receives the product/sum of downstream gradient contributions along paths that depend on it.",
+        "definition": "For a composition of differentiable functions, reverse-mode automatic differentiation applies the chain rule from outputs to inputs and computes gradients of a scalar objective with work proportional to the graph's operations up to a constant factor.",
+        "steps": ["Run a forward pass and cache required intermediate activations.", "Compute the loss and its derivative at the output.", "Propagate derivatives backward using local Jacobians.", "Update parameters and verify gradients on a small case."],
+        "example": "For z=w x and loss L=(z-y)^2, the chain rule gives dL/dw=2(z-y)x; the input, prediction error and local multiplier all affect the update.",
+        "advanced": "Reverse-mode differentiation is efficient for scalar loss and many parameters, but activation storage, numerical conditioning and vanishing/exploding products across depth matter.",
+        "pitfalls": "Do not confuse gradient computation with the optimizer step, omit the derivative of an activation, or assume a small training loss means a correct implementation.",
+        "takeaway": "Backpropagation is a systematic chain-rule calculation, not a separate learning objective.",
+        "challenge": "For y_hat=ReLU(w_2 ReLU(w_1 x)), derive the gradient of squared error for an input where both activations are positive.",
+        "complexity": "Forward and backward passes are each proportional to the number of computational-graph operations",
+        "space": "Training often stores intermediate activations for the backward pass",
+        "properties": "Reverse-mode automatic differentiation of a scalar objective",
+        "lab": "neuralnet"
+      },
+      {
+        "title": "Principal Component Analysis and Low-Rank Structure",
+        "goal": "Interpret PCA as a variance-maximizing projection and understand what dimensionality reduction preserves.",
+        "theory": "PCA centers data and finds orthogonal directions with high variance. Projecting onto the leading directions compresses data and minimizes squared reconstruction error among linear projections of that rank.",
+        "definition": "For centered data matrix X, principal directions are eigenvectors of X^T X (or right singular vectors of X); the first k directions span the rank-k reconstruction subspace.",
+        "steps": [
+          "Fit centering and scaling using training data.",
+          "Compute an SVD or covariance eigendecomposition.",
+          "Select components using a stated criterion.",
+          "Project data and assess reconstruction and downstream utility."
+        ],
+        "example": "Points near a diagonal in a 2D plot can be represented largely by one principal component; the orthogonal component captures smaller residual variation.",
+        "advanced": "High variance is not synonymous with predictive relevance. For large or sparse data, randomized or incremental SVD may be preferable to forming a dense covariance matrix.",
+        "pitfalls": "Do not fit PCA on the full dataset before splitting, compare components without accounting for sign ambiguity, or equate explained variance with causal importance.",
+        "takeaway": "PCA compresses geometry according to variance, not according to a downstream label by default.",
+        "challenge": "Construct a dataset where a low-variance feature is essential for classification and explain why PCA could discard it.",
+        "complexity": "Exact dense SVD depends on sample and feature dimensions",
+        "space": "O(dk) for retained components, plus working memory",
+        "properties": "Orthogonal linear projection; unsupervised",
+        "lab": "geometry"
+      },
+      {
+        "title": "Bias, Variance, Regularization and Model Selection",
+        "goal": "Relate model capacity and regularization to training fit, sensitivity and held-out performance.",
+        "theory": "A restrictive model can miss systematic structure; a flexible one can fit sample-specific noise. L2 penalties shrink coefficients, L1 penalties can produce sparse coefficients, and validation helps select complexity without using the test set.",
+        "definition": "Regularized empirical risk minimizes average training loss plus λΩ(w), where Ω penalizes parameter complexity and λ controls the data-fit/regularization trade-off.",
+        "steps": [
+          "Establish a simple baseline.",
+          "Compare training and validation curves as capacity changes.",
+          "Tune regularization on validation or cross-validation folds.",
+          "Choose once, then report final test performance."
+        ],
+        "example": "As polynomial degree rises, training error may keep falling while validation error first falls and then rises; the minimum validation region is a useful selection signal.",
+        "advanced": "Bias-variance is a useful decomposition under specific loss and sampling assumptions, not a universal explanation for every modern deep-learning phenomenon.",
+        "pitfalls": "Do not tune on test data, interpret one curve as a proof, or assume L1 always recovers the true sparse features.",
+        "takeaway": "Choose complexity using evidence that matches the deployment distribution.",
+        "challenge": "Explain why adding an L2 penalty can reduce variance but may increase systematic error.",
+        "complexity": "Depends on candidate models, folds and optimizer",
+        "space": "Includes model parameters and validation predictions",
+        "properties": "Regularization changes the objective and often the solution",
+        "lab": "regression"
+      }
+    ]
+  },
+  {
+    "title": "Module 7 · Probabilistic Graphical Models and Advanced Machine Learning",
+    "subtitle": "Represent uncertainty with distributions, exploit conditional structure and reason about latent variables",
+    "topics": [
+      {
+        "title": "Probability Models and Conditional Independence",
+        "goal": "Use probability distributions to encode uncertainty and reduce reasoning through conditional independence.",
+        "theory": "A probabilistic model assigns probabilities to possible variable configurations. Conditional independence states that learning one variable gives no additional information about another once a specified conditioning set is known.",
+        "definition": "A and B are conditionally independent given C when P(A,B|C)=P(A|C)P(B|C), for conditioning events with positive probability.",
+        "steps": [
+          "Name random variables and their domains.",
+          "State the joint or factorized distribution.",
+          "Identify conditional-independence assumptions.",
+          "Check whether the assumptions match the data-generation story."
+        ],
+        "example": "If a test result depends on disease status, and symptoms depend on disease status, the two observations may be conditionally independent given disease in a simplified model.",
+        "advanced": "Independence assumptions are model statements, not facts implied by drawing a graph. The joint distribution determines which independences hold.",
+        "pitfalls": "Do not confuse marginal independence with conditional independence or infer a causal claim from an observational graph alone.",
+        "takeaway": "Write the probability statement behind every independence shortcut.",
+        "challenge": "Give variables that are marginally dependent but conditionally independent after introducing a common cause.",
+        "complexity": "A full joint table grows exponentially in the number of variables",
+        "space": "Factorized representations can be much smaller than a dense joint table",
+        "properties": "Uncertainty and assumptions are explicit",
+        "lab": "probgraph"
+      },
+      {
+        "title": "Bayesian Networks and d-Separation",
+        "goal": "Read a directed acyclic graph as a factorization and test graph-implied conditional independence.",
+        "theory": "A Bayesian network uses a DAG whose nodes are variables and whose local conditional distributions define the joint as a product over nodes. d-separation provides a graphical criterion for conditional independence under the represented distribution.",
+        "definition": "For DAG G, P(x_1,...,x_n)=∏_i P(x_i|Parents(X_i)); a conditioning set d-separates two nodes when every connecting path is blocked by the graph's chain, fork or collider rules.",
+        "steps": [
+          "Draw arrows that encode the assumed dependency structure.",
+          "List parents for each node.",
+          "Write the product factorization.",
+          "Trace paths and apply chain, fork and collider blocking rules."
+        ],
+        "example": "In Rain → WetGrass ← Sprinkler, observing WetGrass can make Rain and Sprinkler statistically dependent even when they were independent beforehand: the collider path becomes active.",
+        "advanced": "A DAG factorization is not automatically a causal graph. Causal interpretation requires additional assumptions and an intervention semantics.",
+        "pitfalls": "Do not block a collider unless it or a descendant is conditioned on, and do not equate graph arrows with proven causation.",
+        "takeaway": "The same graph supports compact factorization and disciplined dependence reasoning.",
+        "challenge": "For A → C ← B, explain how conditioning on C changes the dependence between A and B.",
+        "complexity": "Inference complexity depends on graph structure and treewidth",
+        "space": "Store local conditional tables rather than every joint assignment",
+        "properties": "Directed acyclic factor graph",
+        "lab": "probgraph"
+      },
+      {
+        "title": "Markov Random Fields and Factor Graphs",
+        "goal": "Represent undirected compatibility constraints with factors and compare them with directed Bayesian networks.",
+        "theory": "An undirected model represents a joint distribution through nonnegative clique potentials. Factor graphs make variables and local factors explicit, clarifying which terms participate in an energy or partition function.",
+        "definition": "A common form is P(x)=Z^-1∏_a ψ_a(x_a), where ψ_a is a nonnegative factor and Z sums the unnormalized product over all assignments.",
+        "steps": [
+          "Identify variables and local scopes.",
+          "Draw variable-to-factor connections.",
+          "Define factor potentials or an energy.",
+          "Normalize when possible and state the required partition function."
+        ],
+        "example": "Neighboring pixels can receive a pairwise factor that favors matching labels, while an observation factor favors labels compatible with each pixel's evidence.",
+        "advanced": "Computing Z is generally expensive; exact inference scales with graph treewidth. Loopy belief propagation is approximate and is not guaranteed to converge to exact marginals.",
+        "pitfalls": "Do not call a potential a probability before normalization or assume an undirected edge encodes a causal direction.",
+        "takeaway": "Factorization exposes local interactions; normalization and inference remain computational challenges.",
+        "challenge": "Draw a factor graph for three binary variables with two unary evidence factors and two pairwise compatibility factors.",
+        "complexity": "Exact inference is exponential in treewidth in general",
+        "space": "Proportional to stored factor tables and inference intermediates",
+        "properties": "Undirected dependencies; global normalization by Z",
+        "lab": "probgraph"
+      },
+      {
+        "title": "Exact Inference and Variable Elimination",
+        "goal": "Compute a marginal by multiplying relevant factors and summing out hidden variables in a chosen order.",
+        "theory": "Variable elimination answers probabilistic queries without constructing every joint assignment at once. The elimination order controls intermediate factor size and can dominate runtime.",
+        "definition": "To eliminate variable Z from factors containing it, multiply those factors, sum the product over Z, and replace them with the resulting factor over the remaining variables.",
+        "steps": [
+          "Collect factors involving the variable to remove.",
+          "Multiply them into an intermediate factor.",
+          "Sum over that variable's states.",
+          "Repeat until the requested query variables remain, then normalize."
+        ],
+        "example": "For a short chain A—B—C, eliminating B joins the factors touching B and sums its two states, producing a factor over A and C.",
+        "advanced": "The largest intermediate scope is related to induced width; finding an optimal elimination order is hard, so heuristics trade search effort for smaller factors.",
+        "pitfalls": "Do not sum a query variable out, normalize individual factors as if they were the final marginal, or ignore intermediate factor sizes.",
+        "takeaway": "Exact inference is algebraically simple but structurally sensitive to elimination order.",
+        "challenge": "Compare two elimination orders on a four-node graph and identify which creates the larger intermediate factor.",
+        "complexity": "Exponential in induced width, not necessarily in total node count",
+        "space": "Largest intermediate factor dominates",
+        "properties": "Exact result up to arithmetic precision",
+        "lab": "probgraph"
+      },
+      {
+        "title": "Approximate Inference, Monte Carlo and Gibbs Sampling",
+        "goal": "Estimate difficult probabilities from samples and distinguish Monte Carlo error from model error.",
+        "theory": "When exact summation is too costly, sampling can estimate expectations and marginals. Gibbs sampling repeatedly resamples one variable from its conditional distribution while holding others fixed.",
+        "definition": "For samples X^(1),...,X^(M) from a target distribution, the empirical frequency of an event estimates its probability; under suitable ergodicity conditions, the estimate converges as the chain runs.",
+        "steps": [
+          "Define the target distribution and event.",
+          "Choose a sampler with a valid transition rule.",
+          "Run burn-in and collect dependent samples.",
+          "Check mixing and summarize Monte Carlo uncertainty."
+        ],
+        "example": "For a binary variable with true marginal probability near 0.7, the observed fraction of ones fluctuates around 0.7 and typically stabilizes as effective sample count grows.",
+        "advanced": "Autocorrelation reduces effective sample size; a long chain may still explore poorly separated modes. Multiple chains and diagnostics provide evidence, not proof, of convergence.",
+        "pitfalls": "Do not treat correlated draws as independent, confuse more samples with a better model, or omit uncertainty in the estimate.",
+        "takeaway": "Sampling replaces exact combinatorics with a convergence and diagnostics problem.",
+        "challenge": "Explain how a two-mode target can fool a chain that remains trapped in one mode.",
+        "complexity": "O(M × cost of a transition)",
+        "space": "O(state size) for online summaries or O(M) when retaining all draws",
+        "properties": "Approximate; quality depends on mixing and effective sample size",
+        "lab": "probgraph"
+      },
+      {
+        "title": "Generative Models, Latent Variables and Evidence",
+        "goal": "Separate modeling a data distribution from predicting labels and explain why latent-variable likelihoods can be hard.",
+        "theory": "A generative model describes how observations could arise, sometimes through an unobserved latent variable. Discriminative models focus on prediction or a conditional distribution. Latent-variable models often require integrating over hidden states.",
+        "definition": "A latent-variable model writes p(x)=∫p(x|z)p(z)dz; a variational method introduces a tractable approximation q(z|x) and optimizes a bound related to log evidence.",
+        "steps": [
+          "Specify observed x and latent z.",
+          "Factor the joint p(x,z).",
+          "Identify the marginalization needed for p(x).",
+          "Use exact integration or a stated approximation and evaluate samples."
+        ],
+        "example": "A simple mixture model treats each point's cluster identity as latent; the observed density is a weighted sum over possible clusters.",
+        "advanced": "The evidence lower bound balances reconstruction/log-likelihood fit and divergence from a prior. A tight optimization bound is not itself proof that generated samples are useful.",
+        "pitfalls": "Do not confuse generating plausible samples with learning the true distribution, or assume a latent coordinate has a unique semantic meaning.",
+        "takeaway": "Latent variables make structure compact while introducing inference and identifiability questions.",
+        "challenge": "Write a two-component mixture likelihood and identify which variable is observed and which is latent.",
+        "complexity": "Depends on latent dimension and inference method",
+        "space": "Model parameters plus latent-state or approximate-posterior workspace",
+        "properties": "Generative likelihood may require intractable marginalization",
+        "lab": "pipeline"
+      },
+      {
+        "title": "Gaussian Processes and Predictive Uncertainty",
+        "goal": "Understand a Gaussian process as a distribution over functions whose covariance kernel controls similarity.",
+        "theory": "A Gaussian process specifies jointly Gaussian values at any finite set of inputs. A kernel encodes prior covariance; conditioning on observations yields a posterior predictive mean and variance.",
+        "definition": "f~GP(m,k) means every finite vector [f(x_1),...,f(x_n)] is multivariate Gaussian with mean from m and covariance K_ij=k(x_i,x_j).",
+        "steps": [
+          "Choose a mean function and positive-semidefinite kernel.",
+          "Build the training covariance matrix.",
+          "Condition the joint Gaussian on observed targets.",
+          "Plot predictive mean and uncertainty; inspect kernel assumptions."
+        ],
+        "example": "Near observed data, posterior uncertainty often shrinks; far away, it can return toward prior uncertainty, depending on the kernel and noise model.",
+        "advanced": "Exact dense inference requires cubic time and quadratic storage in sample count; sparse inducing methods approximate this at scale.",
+        "pitfalls": "Do not treat posterior variance as a guarantee under kernel misspecification or extrapolate confidently beyond the modeled assumptions.",
+        "takeaway": "A kernel defines a prior geometry over functions, and uncertainty is part of the prediction.",
+        "challenge": "Compare a short-length-scale and long-length-scale kernel and predict how their function samples differ.",
+        "complexity": "Exact training typically O(N^3)",
+        "space": "Exact covariance storage O(N^2)",
+        "properties": "Bayesian non-parametric model with kernel-defined covariance",
+        "lab": "regression"
+      },
+      {
+        "title": "Time Series, Autoregression and Forecast Evaluation",
+        "goal": "Model temporal dependence while avoiding leakage from future observations into past predictions.",
+        "theory": "A time series is ordered data whose observations may depend on earlier states. An autoregressive model predicts from a finite lag window; evaluation must respect chronology and compare against meaningful baselines.",
+        "definition": "An AR(p) model expresses x_t as a constant plus a weighted sum of x_(t-1)...x_(t-p) and an error term.",
+        "steps": [
+          "Plot the series and identify sampling interval and missingness.",
+          "Choose lag features using training data only.",
+          "Fit a baseline and autoregressive model.",
+          "Use rolling-origin evaluation and report horizon-specific errors."
+        ],
+        "example": "For a stable synthetic sequence, a one-step lag model may track its next value; a sudden regime change can make the same fitted coefficients unreliable.",
+        "advanced": "Stationarity, autocorrelation and forecast horizon affect inference. Random shuffling can leak temporal structure and produce an optimistic score.",
+        "pitfalls": "Do not use future covariates unavailable at deployment, compare only one horizon, or mistake a fitted trend for a causal mechanism.",
+        "takeaway": "Forecasting evaluation must reproduce the information available at prediction time.",
+        "challenge": "Design a chronological split and baseline for monthly energy-demand forecasts.",
+        "complexity": "Linear in observations × lag count for a direct fit; solver-dependent",
+        "space": "O(p) model coefficients plus retained history",
+        "properties": "Order and prediction horizon are part of the task definition",
+        "lab": "regression"
+      },
+      {
+        "title": "Generative Adversarial Networks and Minimax Training",
+        "goal": "Describe the generator-discriminator game and recognize instability and evaluation challenges.",
+        "theory": "A GAN trains a generator to produce samples and a discriminator to distinguish generated from real samples. Their objectives interact; improving one component changes the learning problem faced by the other.",
+        "definition": "A basic GAN uses a generator G(z) and discriminator D(x), trained with opposing objectives over samples from a latent prior and the real data distribution.",
+        "steps": [
+          "Sample real examples and latent noise.",
+          "Update the discriminator to separate real and generated samples.",
+          "Update the generator to increase discriminator confusion.",
+          "Evaluate diversity and fidelity with qualitative and quantitative checks."
+        ],
+        "example": "If the generator emits one repeated output, the discriminator may be fooled on that narrow mode while the generator has failed to cover the data distribution.",
+        "advanced": "The idealized minimax objective has distributional interpretations, but practical neural optimization can suffer from unstable gradients, mode collapse and metric mismatch.",
+        "pitfalls": "Do not infer diversity from a few attractive samples or compare GANs with one metric alone.",
+        "takeaway": "Adversarial training is a coupled optimization game, not ordinary supervised loss minimization.",
+        "challenge": "Explain why a discriminator that is too strong early can provide unhelpful generator gradients.",
+        "complexity": "Two network updates per training step",
+        "space": "Generator and discriminator parameters plus optimizer state",
+        "properties": "Non-convex minimax optimization; sample quality and coverage differ",
+        "lab": "pipeline"
+      }
+    ]
+  },
+  {
+    "title": "Module 8 · Spiking Neural Networks and Hardware-Aware AI",
+    "subtitle": "Temporal neuron models, sparse events and careful accelerator evaluation",
+    "topics": [
+      {
+        "title": "Spiking Neurons and Integrate-and-Fire Models",
+        "goal": "Contrast event-driven spiking neurons with rate-based artificial neurons using a simple membrane-state model.",
+        "theory": "A spiking neuron accumulates input over time and emits a discrete event when a threshold is crossed, often resetting its state afterward. This adds temporal dynamics to the model and can represent information through spike timing or rate.",
+        "definition": "A discrete integrate-and-fire sketch updates membrane potential from prior state and input current, emits a spike when the threshold condition holds, then applies a specified reset rule.",
+        "steps": [
+          "Initialize membrane potential and threshold.",
+          "Accumulate weighted input at each time step.",
+          "Emit a spike when threshold is crossed.",
+          "Apply reset and continue the temporal trace."
+        ],
+        "example": "Repeated small inputs may cross a threshold after several time steps; the output is a spike event rather than a continuously valued activation.",
+        "advanced": "Training often uses surrogate gradients or conversion from other networks because the threshold event is non-differentiable in the ordinary sense.",
+        "pitfalls": "Do not equate a spike with one biological action potential model or assume event-driven computation is automatically lower-energy on every hardware platform.",
+        "takeaway": "Temporal state and event sparsity are the key modeling differences to track.",
+        "challenge": "For a chosen threshold and reset rule, hand-simulate four time steps and list the spike times.",
+        "complexity": "Per neuron depends on simulated time steps and event/connection handling",
+        "space": "Membrane state plus weights and any stored spike trace",
+        "properties": "Discrete events with temporal state",
+        "lab": "spiking"
+      },
+      {
+        "title": "Spike Encoding, Time Steps and Temporal Computation",
+        "goal": "Compare rate and timing encodings and see why simulation duration is an algorithmic and systems parameter.",
+        "theory": "A rate code represents magnitude through spike frequency; a temporal code uses event timing or order. More simulated steps can improve an estimate but also increase latency and event-processing work.",
+        "definition": "A spike train is a binary sequence s_t indicating whether a neuron emitted an event at discrete time t; an encoding maps an input value or signal to one or more such sequences.",
+        "steps": [
+          "Choose an encoding and time horizon.",
+          "Generate per-neuron spike events.",
+          "Propagate events through weighted connections.",
+          "Measure prediction quality against time and computation."
+        ],
+        "example": "A larger scalar may be encoded as more events over a fixed window, while a latency code may represent it by an earlier first event.",
+        "advanced": "Encoding noise, finite time windows and event synchronization change accuracy; the chosen representation must match the hardware and task.",
+        "pitfalls": "Do not assume all SNNs use the same encoding, or compare latency without matching accuracy and batch conditions.",
+        "takeaway": "Time steps are part of both the representation and the resource budget.",
+        "challenge": "Propose a rate code and a latency code for values in [0,1], then compare their sensitivity to a short observation window.",
+        "complexity": "Often scales with simulated steps and active synaptic events",
+        "space": "Spike buffers and membrane state scale with neuron count and implementation",
+        "properties": "Temporal resolution trades off with runtime and event count",
+        "lab": "spiking"
+      },
+      {
+        "title": "Sparsity, Energy, Latency and Accelerator Trade-offs",
+        "goal": "Evaluate sparse-network acceleration without confusing fewer events with guaranteed end-to-end speed or energy gains.",
+        "theory": "Sparse spiking activity can reduce arithmetic or memory movement when hardware exploits it. Actual benefit also depends on event routing, time steps, utilization, memory, simulator overhead and the workload.",
+        "definition": "A hardware-aware evaluation reports task quality alongside defined system metrics such as latency, energy and area under a stated model, batch, clock and measurement protocol.",
+        "steps": [
+          "Measure baseline accuracy and event density.",
+          "Record per-layer and per-time-step activity.",
+          "Model or measure memory traffic and hardware cost.",
+          "Compare latency, energy and area at matched quality and conditions."
+        ],
+        "example": "A network with half as many active spikes can still run slower if irregular event routing and synchronization dominate on the chosen accelerator.",
+        "advanced": "COMPASS is a research artifact studying sparsity exploitation for SNN acceleration; its workflow separates training, trace generation, hardware simulation and result analysis.",
+        "pitfalls": "Do not claim measured silicon performance from a simulator, omit hardware assumptions, or compare energy figures across unmatched workloads.",
+        "takeaway": "Sparsity is an opportunity; reproducible system-level measurement establishes whether it helps.",
+        "challenge": "Design a fair comparison between dense and sparse execution that controls accuracy, workload, batch size and hardware assumptions.",
+        "complexity": "Simulation cost depends on network size, event trace and parallelism",
+        "space": "Trace and dataset storage can dominate; artifact requirements vary by experiment",
+        "properties": "Report accuracy, latency, energy, area and hardware assumptions together",
+        "lab": "spiking"
+      },
+      {
+        "title": "COMPASS Case Study: From Traces to Accelerator Results",
+        "goal": "Read an accelerator artifact as a reproducible experimental pipeline and separate its claims from browser demonstrations.",
+        "theory": "The COMPASS artifact documents SNN training, hook-based trace capture, hardware simulation and notebook analysis. Dataset size, checkpoints, simulator configuration and available hardware determine which experiments can be reproduced.",
+        "definition": "A reproducible artifact specifies inputs, software, hardware assumptions, commands, intermediate traces, metrics and expected outputs sufficiently to rerun or audit an experiment.",
+        "steps": [
+          "Identify the model, dataset and checkpoint.",
+          "Generate or select the recorded spike trace.",
+          "Run the simulator under documented hardware/configuration assumptions.",
+          "Analyze reports and compare against the published expected outputs."
+        ],
+        "example": "A browser animation can illustrate event sparsity, but it is not a run of COMPASS, a trained SNN, or a hardware performance measurement.",
+        "advanced": "The public README reports large storage and compute requirements for full reproduction; the platform therefore teaches the evaluation pipeline rather than downloading datasets or executing the artifact.",
+        "pitfalls": "Do not equate a visualization with experimental reproduction, ignore script/environment assumptions, or report simulated energy as measured device energy.",
+        "takeaway": "Artifact literacy means reproducing a defined result and stating exactly what was—and was not—run.",
+        "challenge": "Write a minimal reproducibility checklist for an SNN accelerator experiment and mark which items a static 3D demo cannot validate.",
+        "complexity": "Experiment-dependent; full training may take days and hardware simulation hours",
+        "space": "The artifact describes dataset/trace needs on the order of hundreds of GB for full workflows",
+        "properties": "Research case study; not an executable in-browser simulator",
+        "lab": "spiking"
+      }
+    ]
+  }
+]
